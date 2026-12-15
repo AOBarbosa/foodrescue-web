@@ -1,34 +1,15 @@
-import EventAvailableIcon from '@mui/icons-material/EventAvailable'
-import Inventory2Icon from '@mui/icons-material/Inventory2'
-import StorefrontIcon from '@mui/icons-material/Storefront'
 import { Box, Card, CardContent, Stack, Typography } from '@mui/material'
 
 import { LinkButton } from '@/components/ui/LinkButton'
-
-const STEPS = [
-  {
-    icon: <StorefrontIcon color="primary" />,
-    title: 'Cadastre seu estabelecimento',
-    description: 'Padarias, restaurantes, mercados e lanchonetes.',
-  },
-  {
-    icon: <Inventory2Icon color="primary" />,
-    title: 'Registre seus produtos',
-    description: 'Nome, categoria e preço de cada item que você vende.',
-  },
-  {
-    icon: <EventAvailableIcon color="primary" />,
-    title: 'Acompanhe estoque e validade',
-    description: 'Saiba o que está perto de vencer antes que vire desperdício.',
-  },
-]
+import { instance } from '@/instances'
+import { instanceUi } from '@/instances/ui'
 
 export default function HomePage() {
   return (
     <Stack spacing={6}>
       <Box sx={{ maxWidth: 720 }}>
         <Typography variant="h3" component="h1" gutterBottom>
-          Menos desperdício, mais comida na mesa.
+          {instance.home.title}
         </Typography>
         <Typography
           variant="h6"
@@ -36,8 +17,7 @@ export default function HomePage() {
           color="text.secondary"
           sx={{ fontWeight: 400 }}
         >
-          O FoodRescue conecta estabelecimentos com produtos perto do vencimento
-          a consumidores que querem aproveitá-los.
+          {instance.home.subtitle}
         </Typography>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -67,17 +47,22 @@ export default function HomePage() {
           gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
         }}
       >
-        {STEPS.map((step) => (
-          <Card key={step.title}>
-            <CardContent>
-              {step.icon}
-              <Typography variant="h6" component="h2" sx={{ mt: 1 }}>
-                {step.title}
-              </Typography>
-              <Typography color="text.secondary">{step.description}</Typography>
-            </CardContent>
-          </Card>
-        ))}
+        {instance.home.steps.map((step, i) => {
+          const StepIcon = instanceUi.homeStepIcons[i]
+          return (
+            <Card key={step.title}>
+              <CardContent>
+                <StepIcon color="primary" />
+                <Typography variant="h6" component="h2" sx={{ mt: 1 }}>
+                  {step.title}
+                </Typography>
+                <Typography color="text.secondary">
+                  {step.description}
+                </Typography>
+              </CardContent>
+            </Card>
+          )
+        })}
       </Box>
     </Stack>
   )

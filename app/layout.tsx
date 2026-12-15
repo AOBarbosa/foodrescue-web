@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter'
 
+import { instance } from '@/instances'
+
 import { Providers } from './providers'
 
 import './globals.css'
@@ -18,11 +20,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'FoodRescue',
-    template: '%s · FoodRescue',
+    default: instance.name,
+    template: `%s · ${instance.name}`,
   },
-  description:
-    'Conecta estabelecimentos com produtos perto do vencimento a consumidores, reduzindo o desperdício de alimentos.',
+  description: instance.description,
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

@@ -1,4 +1,4 @@
-import type { Allergen, StorageTemperature } from '@/types/product'
+import type { Allergen, StorageTemperature } from './types'
 
 export const STORAGE_TEMPERATURE_LABELS: Record<StorageTemperature, string> = {
   AMBIENT: 'Temperatura ambiente',

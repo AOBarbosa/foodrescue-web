@@ -1,9 +1,15 @@
+import { instance } from '@/instances'
+
 /**
  * Kept apart from `session.ts` so `proxy.ts` (which runs before rendering,
  * outside the browser) can read the cookie name without pulling in js-cookie.
+ *
+ * Cookies are not isolated by port, so each instance has its own prefix
+ * (`fr_` for FoodRescue, `flo_` for FloRescue): two instances running on
+ * localhost never send one API's token to the other.
  */
-export const TOKEN_COOKIE = 'fr_token'
-export const SESSION_COOKIE = 'fr_session'
+export const TOKEN_COOKIE = `${instance.cookiePrefix}_token`
+export const SESSION_COOKIE = `${instance.cookiePrefix}_session`
 
 export const ESTABLISHMENT_LOGIN_PATH = '/establishment/login'
 export const ESTABLISHMENT_HOME_PATH = '/dashboard/products'

@@ -5,7 +5,7 @@ import { formatClockTime } from '@/lib/format'
 import { formatCnpj } from '@/lib/validation/cnpj'
 import type { EstablishmentDTO } from '@/types/establishment'
 
-import { ESTABLISHMENT_CATEGORY_LABELS } from './categoryLabels'
+import { categoryLabel } from './categoryLabels'
 
 type EstablishmentProfileCardProps = {
   establishment: EstablishmentDTO
@@ -19,7 +19,7 @@ export function EstablishmentProfileCard({
   const rows = [
     ['Nome', establishment.name],
     ['CNPJ', formatCnpj(establishment.cnpj)],
-    ['Categoria', ESTABLISHMENT_CATEGORY_LABELS[establishment.category]],
+    ['Categoria', categoryLabel(establishment.category)],
     ['Endereço', establishment.address],
     [
       'Horário',

@@ -12,6 +12,7 @@ import {
 
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useProductOffers } from '@/hooks/useOffers'
+import { instance } from '@/instances'
 import { formatCurrency, formatDateTime } from '@/lib/format'
 import { canBeHighlighted, isExpired, isOpen } from '@/lib/offer/describe'
 import type { OfferDTO } from '@/types/offer'
@@ -137,8 +138,8 @@ export function ProductOfferCard({ product }: { product: ProductDTO }) {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
           Publique o excedente deste produto para os consumidores. Preço,
           quantidade e prazo em branco usam o preço atual, todo o estoque e o
-          fechamento de hoje. Aceitar uma recomendação de desconto também
-          publica uma oferta.
+          prazo do próprio item ({instance.horizon.until}). Aceitar uma
+          recomendação de desconto também publica uma oferta.
         </Typography>
 
         <QueryStateView

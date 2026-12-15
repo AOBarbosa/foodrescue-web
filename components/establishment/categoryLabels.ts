@@ -1,11 +1,10 @@
-import type { EstablishmentCategory } from '@/types/establishment'
+import { instance } from '@/instances'
 
-export const ESTABLISHMENT_CATEGORY_LABELS: Record<
-  EstablishmentCategory,
-  string
-> = {
-  BAKERY: 'Padaria',
-  RESTAURANT: 'Restaurante',
-  MARKET: 'Mercado',
-  SNACK_BAR: 'Lanchonete',
+/** The instance's offerer categories, in Portuguese. */
+export const ESTABLISHMENT_CATEGORY_LABELS: Record<string, string> =
+  instance.offerer.categoryLabels
+
+/** Label of a category, or the code itself for one the instance does not know. */
+export function categoryLabel(category: string): string {
+  return ESTABLISHMENT_CATEGORY_LABELS[category] ?? category
 }

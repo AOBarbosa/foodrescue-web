@@ -1,9 +1,9 @@
 import { Box, Card, CardContent, Stack, Typography } from '@mui/material'
 
+import { instanceUi } from '@/instances/ui'
 import { formatCurrency, formatDate, formatDateTime } from '@/lib/format'
 import type { ProductDTO } from '@/types/product'
 
-import { ExpirationStatusChip } from './ExpirationStatusChip'
 import { ProductThumbnail } from './ProductThumbnail'
 
 export function ProductSummaryCard({ product }: { product: ProductDTO }) {
@@ -21,6 +21,8 @@ export function ProductSummaryCard({ product }: { product: ProductDTO }) {
         ? formatDate(product.expirationDate)
         : 'Não informada',
     ],
+    // Hot spot 1: what the instance's resource adds (allergens, vase life...).
+    ...instanceUi.summaryRows(product),
   ]
 
   return (
@@ -40,7 +42,7 @@ export function ProductSummaryCard({ product }: { product: ProductDTO }) {
             >
               {product.name}
             </Typography>
-            <ExpirationStatusChip expirationDate={product.expirationDate} />
+            <instanceUi.ResourceStatusChip resource={product} />
           </Box>
         </Stack>
         <Box

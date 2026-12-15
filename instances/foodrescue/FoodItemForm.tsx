@@ -19,35 +19,28 @@ import { Controller, useForm } from 'react-hook-form'
 
 import { useCreateProduct, useProducts } from '@/hooks/useProducts'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
-import {
-  createProductSchema,
-  PRODUCT_FORM_FIELDS,
-  type ProductFormValues,
-  toCreateProductRequest,
-} from '@/schemas/product'
-import { ALLERGENS, STORAGE_TEMPERATURES } from '@/types/product'
 
-import { ALLERGEN_LABELS, STORAGE_TEMPERATURE_LABELS } from './foodLabels'
+import { ALLERGEN_LABELS, STORAGE_TEMPERATURE_LABELS } from './labels'
+import { foodrescueMeta } from './meta'
+import {
+  createFoodItemSchema,
+  FOOD_ITEM_FORM_FIELDS,
+  type FoodItemFormValues,
+  toCreateFoodItemRequest,
+} from './schema'
+import { ALLERGENS, STORAGE_TEMPERATURES } from './types'
 
 /** Category is free text; these are only suggestions, merged with the ones already in use. */
-const SUGGESTED_CATEGORIES = [
-  'Pães',
-  'Bolos e doces',
-  'Salgados',
-  'Refeições',
-  'Laticínios',
-  'Frios',
-  'Hortifrúti',
-  'Bebidas',
-]
+const SUGGESTED_CATEGORIES = foodrescueMeta.resource.suggestedCategories
 
-export function ProductForm() {
+/** FoodRescue's resource form (hot spot 1): mirrors RegisterFoodItemDTO. */
+export function FoodItemForm() {
   const router = useRouter()
   const createProduct = useCreateProduct()
   const { data: products } = useProducts()
   const [formError, setFormError] = useState<string | null>(null)
-  const { control, handleSubmit, setError } = useForm<ProductFormValues>({
-    resolver: zodResolver(createProductSchema),
+  const { control, handleSubmit, setError } = useForm<FoodItemFormValues>({
+    resolver: zodResolver(createFoodItemSchema),
     defaultValues: {
       name: '',
       category: '',
@@ -74,11 +67,11 @@ export function ProductForm() {
     setFormError(null)
     try {
       const product = await createProduct.mutateAsync(
-        toCreateProductRequest(values)
+        toCreateFoodItemRequest(values)
       )
       router.push(`/dashboard/products/${product.id}?created=1`)
     } catch (error) {
-      setFormError(applyServerErrors(error, setError, PRODUCT_FORM_FIELDS))
+      setFormError(applyServerErrors(error, setError, FOOD_ITEM_FORM_FIELDS))
     }
   })
 

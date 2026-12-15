@@ -1,3 +1,4 @@
+import type { FoodItemDTO } from '@/instances/foodrescue/types'
 import { AppError, type AppErrorCode } from '@/lib/api/errors'
 import { toIsoDateTime } from '@/lib/format'
 import type { ApiSubError } from '@/types/api'
@@ -7,7 +8,6 @@ import type { DiscountRecommendationDTO } from '@/types/discountRecommendation'
 import type { EstablishmentDTO } from '@/types/establishment'
 import type { WasteAndSavingsIndicatorsDTO } from '@/types/indicators'
 import type { OfferDTO } from '@/types/offer'
-import type { ProductDTO } from '@/types/product'
 import type { ReservationDTO } from '@/types/reservation'
 import type { SaleDTO } from '@/types/sale'
 import type { WasteRiskDTO } from '@/types/wasteRisk'
@@ -32,7 +32,7 @@ export const consumer: ConsumerDTO = {
   password: null,
 }
 
-export const product: ProductDTO = {
+export const product: FoodItemDTO = {
   id: 10,
   name: 'Pão de forma integral',
   category: 'Padaria',

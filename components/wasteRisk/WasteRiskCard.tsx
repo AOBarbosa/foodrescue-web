@@ -4,6 +4,7 @@ import { Box, Card, CardContent, Stack, Typography } from '@mui/material'
 
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useProductWasteRisk } from '@/hooks/useWasteRisk'
+import { instance } from '@/instances'
 import { formatDateTime, formatPercent } from '@/lib/format'
 import type { WasteRiskDTO } from '@/types/wasteRisk'
 
@@ -26,7 +27,7 @@ function RiskDetails({ risk }: { risk: WasteRiskDTO }) {
       <Typography color="text.secondary">
         {risk.expectedSurplus === 0
           ? `A previsão de venda (${units(risk.predictedQuantity)}) cobre o estoque atual de ${units(risk.stockQuantity)}: não deve sobrar nada.`
-          : `Devem sobrar ${units(risk.expectedSurplus)} no fechamento: ${units(risk.stockQuantity)} em estoque para ${units(risk.predictedQuantity)} com venda prevista.`}
+          : `Devem sobrar ${units(risk.expectedSurplus)} ${instance.horizon.at}: ${units(risk.stockQuantity)} em estoque para ${units(risk.predictedQuantity)} com venda prevista.`}
       </Typography>
 
       <Typography variant="caption" color="text.secondary">
@@ -58,7 +59,7 @@ export function WasteRiskCard({ resourceId }: { resourceId: number }) {
             Risco de desperdício
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Quanto do estoque atual deve sobrar no fechamento, segundo a
+            Quanto do estoque atual deve sobrar {instance.horizon.at}, segundo a
             previsão de demanda.
           </Typography>
         </Box>

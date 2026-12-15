@@ -14,6 +14,7 @@ import {
 import { Controller, useForm } from 'react-hook-form'
 
 import { useCreateOffer } from '@/hooks/useOffers'
+import { instance } from '@/instances'
 import { AppError } from '@/lib/api/errors'
 import { formatCurrency, formatDateTime } from '@/lib/format'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
@@ -36,13 +37,6 @@ const EMPTY_FORM: OfferFormValues = {
   availableQuantity: '',
   expiresAt: '',
 }
-
-/**
- * Closing time the backend falls back to when no deadline is informed
- * (`app.forecast.closing-time`, shared with UC05 and UC07). Shown as a hint
- * only — the deadline that gets saved is always the backend's.
- */
-const CLOSING_TIME = '22:00'
 
 export function CreateOfferForm({ product }: { product: ProductDTO }) {
   const createOffer = useCreateOffer()
@@ -177,7 +171,9 @@ export function CreateOfferForm({ product }: { product: ProductDTO }) {
               error={!!fieldState.error}
               helperText={
                 fieldState.error?.message ??
-                `Em branco: fechamento de hoje (${CLOSING_TIME})`
+                // The backend falls back to the resource's own deadline
+                // (criticalDeadline): hot spot 1, so it is the instance's.
+                `Em branco: ${instance.horizon.until}`
               }
               slotProps={{ inputLabel: { shrink: true } }}
             />

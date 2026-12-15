@@ -8,7 +8,7 @@ import { formatCnpj } from '@/lib/validation/cnpj'
 import type { EstablishmentFormValues } from '@/schemas/establishment'
 import { ESTABLISHMENT_CATEGORIES } from '@/types/establishment'
 
-import { ESTABLISHMENT_CATEGORY_LABELS } from './categoryLabels'
+import { categoryLabel } from './categoryLabels'
 
 type EstablishmentFormFieldsProps = {
   control: Control<EstablishmentFormValues>
@@ -74,7 +74,7 @@ export function EstablishmentFormFields({
           >
             {ESTABLISHMENT_CATEGORIES.map((category) => (
               <MenuItem key={category} value={category}>
-                {ESTABLISHMENT_CATEGORY_LABELS[category]}
+                {categoryLabel(category)}
               </MenuItem>
             ))}
           </TextField>

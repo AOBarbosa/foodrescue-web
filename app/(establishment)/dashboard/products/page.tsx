@@ -4,6 +4,7 @@ import AddIcon from '@mui/icons-material/Add'
 import { ProductList } from '@/components/product/ProductList'
 import { LinkButton } from '@/components/ui/LinkButton'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { instance } from '@/instances'
 
 export const metadata: Metadata = { title: 'Produtos' }
 
@@ -12,7 +13,7 @@ export default function ProductsPage() {
     <>
       <PageHeader
         title="Produtos"
-        subtitle="Os produtos do seu estabelecimento, dos que vencem primeiro aos sem validade."
+        subtitle={instance.resource.listSubtitle}
         actions={
           <LinkButton
             href="/dashboard/products/new"

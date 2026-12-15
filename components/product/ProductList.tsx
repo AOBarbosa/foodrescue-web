@@ -21,25 +21,31 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { LinkButton } from '@/components/ui/LinkButton'
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useProducts } from '@/hooks/useProducts'
+import { instance } from '@/instances'
+import { instanceUi } from '@/instances/ui'
 import { formatCurrency, formatDate } from '@/lib/format'
 import type { ProductDTO } from '@/types/product'
 
-import { ExpirationStatusChip } from './ExpirationStatusChip'
 import { ProductThumbnail } from './ProductThumbnail'
 
-/** Soonest expiration first (what needs attention), undated products last. */
-function byExpiration(a: ProductDTO, b: ProductDTO): number {
-  if (a.expirationDate === b.expirationDate)
-    return a.name.localeCompare(b.name, 'pt-BR')
-  if (!a.expirationDate) return 1
-  if (!b.expirationDate) return -1
-  return a.expirationDate.localeCompare(b.expirationDate)
+/**
+ * Soonest deadline first (what needs attention), undated products last. The
+ * deadline is the instance's: the expiration date of a food item, the end of
+ * a flower's vase life.
+ */
+function byDeadline(a: ProductDTO, b: ProductDTO): number {
+  const deadlineA = instanceUi.deadlineOf(a)
+  const deadlineB = instanceUi.deadlineOf(b)
+  if (deadlineA === deadlineB) return a.name.localeCompare(b.name, 'pt-BR')
+  if (!deadlineA) return 1
+  if (!deadlineB) return -1
+  return deadlineA.localeCompare(deadlineB)
 }
 
 export function ProductList() {
   const router = useRouter()
   const { data, isPending, error, refetch } = useProducts()
-  const products = useMemo(() => [...(data ?? [])].sort(byExpiration), [data])
+  const products = useMemo(() => [...(data ?? [])].sort(byDeadline), [data])
 
   return (
     <QueryStateView
@@ -51,7 +57,7 @@ export function ProductList() {
         <EmptyState
           icon={<Inventory2OutlinedIcon fontSize="inherit" />}
           title="Nenhum produto cadastrado"
-          description="Cadastre os produtos que você vende para acompanhar estoque e validade."
+          description={instance.resource.emptyDescription}
           action={
             <LinkButton
               href="/dashboard/products/new"
@@ -71,7 +77,7 @@ export function ProductList() {
                 <TableCell>Categoria</TableCell>
                 <TableCell align="right">Preço</TableCell>
                 <TableCell align="right">Estoque</TableCell>
-                <TableCell>Validade</TableCell>
+                <TableCell>{instance.resource.deadlineLabel}</TableCell>
                 <TableCell>Situação</TableCell>
               </TableRow>
             </TableHead>
@@ -115,14 +121,12 @@ export function ProductList() {
                   </TableCell>
                   <TableCell align="right">{product.stockQuantity}</TableCell>
                   <TableCell>
-                    {product.expirationDate
-                      ? formatDate(product.expirationDate)
+                    {instanceUi.deadlineOf(product)
+                      ? formatDate(instanceUi.deadlineOf(product)!)
                       : '—'}
                   </TableCell>
                   <TableCell>
-                    <ExpirationStatusChip
-                      expirationDate={product.expirationDate}
-                    />
+                    <instanceUi.ResourceStatusChip resource={product} />
                   </TableCell>
                 </TableRow>
               ))}

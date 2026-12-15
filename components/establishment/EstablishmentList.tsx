@@ -8,8 +8,9 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useEstablishments } from '@/hooks/useEstablishments'
 import { useSession } from '@/hooks/useSession'
+import { instance } from '@/instances'
 
-import { ESTABLISHMENT_CATEGORY_LABELS } from './categoryLabels'
+import { categoryLabel } from './categoryLabels'
 
 export function EstablishmentList() {
   const { data, isPending, error, refetch } = useEstablishments()
@@ -25,7 +26,7 @@ export function EstablishmentList() {
         <EmptyState
           icon={<StorefrontIcon fontSize="inherit" />}
           title="Nenhum estabelecimento cadastrado ainda"
-          description="Assim que padarias, restaurantes e mercados se cadastrarem, eles aparecerão aqui."
+          description={`Assim que ${instance.offerer.examples.toLowerCase()} se cadastrarem, aparecerão aqui.`}
         />
       ) : (
         <Box
@@ -55,9 +56,7 @@ export function EstablishmentList() {
                     size="small"
                     color="primary"
                     variant="outlined"
-                    label={
-                      ESTABLISHMENT_CATEGORY_LABELS[establishment.category]
-                    }
+                    label={categoryLabel(establishment.category)}
                   />
                   {session?.id === establishment.id && (
                     <Chip size="small" color="secondary" label="Sua conta" />

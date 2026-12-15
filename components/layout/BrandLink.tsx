@@ -1,8 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import SpaIcon from '@mui/icons-material/Spa'
 import { Stack, Typography } from '@mui/material'
+
+import { instance } from '@/instances'
+import { instanceUi } from '@/instances/ui'
 
 export function BrandLink({ href = '/' }: { href?: string }) {
   return (
@@ -17,9 +19,9 @@ export function BrandLink({ href = '/' }: { href?: string }) {
         textDecoration: 'none',
       }}
     >
-      <SpaIcon />
+      <instanceUi.Icon />
       <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
-        FoodRescue
+        {instance.name}
       </Typography>
     </Stack>
   )

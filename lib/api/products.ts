@@ -1,3 +1,4 @@
+import { instance } from '@/instances'
 import type { ApiResponse } from '@/types/api'
 import type {
   CreateProductRequest,
@@ -8,9 +9,12 @@ import type {
 
 import { apiClient, unwrap } from './client'
 
+const RESOURCE_PATH = instance.resource.apiPath
+
 /*
- * FoodRescue's resource routes (`/food-items`, from the framework's
- * AbstractResourceController). Every product route requires the OFFERER role and only sees the
+ * The instance's resource routes (`instance.resource.apiPath`: `/food-items`
+ * in FoodRescue, `/flowers` in FloRescue), from the framework's
+ * AbstractResourceController. Every product route requires the OFFERER role and only sees the
  * authenticated establishment's own products (someone else's → 404).
  */
 
@@ -18,17 +22,17 @@ export async function createProduct(
   request: CreateProductRequest
 ): Promise<ProductDTO> {
   return unwrap(
-    await apiClient.post<ApiResponse<ProductDTO>>('/food-items', request)
+    await apiClient.post<ApiResponse<ProductDTO>>(RESOURCE_PATH, request)
   )
 }
 
 export async function listProducts(): Promise<ProductDTO[]> {
-  return unwrap(await apiClient.get<ApiResponse<ProductDTO[]>>('/food-items'))
+  return unwrap(await apiClient.get<ApiResponse<ProductDTO[]>>(RESOURCE_PATH))
 }
 
 export async function getProduct(id: number): Promise<ProductDTO> {
   return unwrap(
-    await apiClient.get<ApiResponse<ProductDTO>>(`/food-items/${id}`)
+    await apiClient.get<ApiResponse<ProductDTO>>(`${RESOURCE_PATH}/${id}`)
   )
 }
 
@@ -42,7 +46,7 @@ export async function updateInventory(
 ): Promise<UpdateInventoryResponse> {
   return unwrap(
     await apiClient.patch<ApiResponse<UpdateInventoryResponse>>(
-      `/food-items/${id}/inventory`,
+      `${RESOURCE_PATH}/${id}/inventory`,
       request
     )
   )

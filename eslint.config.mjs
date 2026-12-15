@@ -84,5 +84,11 @@ export default defineConfig([
   // (eslint-config-prettier) and reports formatting as `prettier/prettier`.
   prettierRecommended,
 
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    '.next-*/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+  ]),
 ])
