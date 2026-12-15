@@ -23,7 +23,7 @@ import { LinkButton } from '@/components/ui/LinkButton'
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useOffers } from '@/hooks/useOffers'
 import { formatDateTime } from '@/lib/format'
-import { canBeHighlighted } from '@/lib/offer/describe'
+import { canBeHighlighted, isOpen } from '@/lib/offer/describe'
 
 import { CloseOfferButton } from './CloseOfferButton'
 import { HighlightOfferButton } from './HighlightOfferButton'
@@ -42,10 +42,7 @@ export function OfferList() {
   const [activeOnly, setActiveOnly] = useState(true)
   const { data, isPending, error, refetch } = useOffers()
   const offers = useMemo(
-    () =>
-      activeOnly
-        ? (data ?? []).filter((offer) => offer.status === 'ACTIVE')
-        : (data ?? []),
+    () => (activeOnly ? (data ?? []).filter(isOpen) : (data ?? [])),
     [data, activeOnly]
   )
 
@@ -114,14 +111,14 @@ export function OfferList() {
                     <TableCell>
                       <Typography
                         component={Link}
-                        href={`/dashboard/products/${offer.productId}`}
+                        href={`/dashboard/products/${offer.resourceId}`}
                         sx={{
                           fontWeight: 500,
                           color: 'inherit',
                           textDecoration: 'none',
                         }}
                       >
-                        {offer.productName}
+                        {offer.resourceName}
                       </Typography>
                     </TableCell>
                     <TableCell>
@@ -145,7 +142,7 @@ export function OfferList() {
                       {offer.createdAt ? formatDateTime(offer.createdAt) : '—'}
                     </TableCell>
                     <TableCell align="right">
-                      {offer.status === 'ACTIVE' && (
+                      {isOpen(offer) && (
                         <Stack
                           direction={{ xs: 'column', lg: 'row' }}
                           spacing={1}

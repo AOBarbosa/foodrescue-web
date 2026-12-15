@@ -32,7 +32,9 @@ function isPast(isoDate: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(isoDate) && daysUntil(isoDate) < 0
 }
 
-function toFormValues(product: ProductDTO): InventoryFormValues {
+function toFormValues(
+  product: Pick<ProductDTO, 'stockQuantity' | 'expirationDate'>
+): InventoryFormValues {
   return {
     stockQuantity: String(product.stockQuantity),
     expirationDate: product.expirationDate ?? '',
@@ -57,13 +59,13 @@ export function InventoryUpdateForm({ product }: { product: ProductDTO }) {
       const result = await updateInventory.mutateAsync(
         toUpdateInventoryRequest(values)
       )
-      reset(toFormValues(result.product))
+      reset(toFormValues(result.resource))
       // A past date is saved on purpose: warn, don't fail.
       setOutcome(
-        result.expirationDateInPast && result.product.expirationDate
+        result.expirationDateInPast && result.resource.expirationDate
           ? {
               severity: 'warning',
-              message: `Estoque atualizado, mas a validade informada (${formatDate(result.product.expirationDate)}) já passou. O produto aparece como vencido.`,
+              message: `Estoque atualizado, mas a validade informada (${formatDate(result.resource.expirationDate)}) já passou. O produto aparece como vencido.`,
             }
           : { severity: 'success', message: 'Estoque e validade atualizados.' }
       )

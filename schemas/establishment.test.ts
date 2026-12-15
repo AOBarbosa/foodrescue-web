@@ -14,6 +14,8 @@ const valid: EstablishmentFormValues = {
   cnpj: '11.222.333/0001-81',
   address: 'Rua das Flores, 123',
   category: 'BAKERY',
+  openingTime: '07:00',
+  closingTime: '20:00',
   email: 'contato@paoquente.com',
   password: 'secret',
 }
@@ -38,6 +40,8 @@ describe('registerEstablishmentSchema', () => {
       cnpj: '',
       address: '',
       category: '',
+      openingTime: '',
+      closingTime: '',
       email: '',
       password: '',
     })
@@ -47,8 +51,25 @@ describe('registerEstablishmentSchema', () => {
       cnpj: 'Informe o CNPJ.',
       address: 'Informe o endereço.',
       category: 'Selecione a categoria.',
+      openingTime: 'Informe o horário de abertura.',
+      closingTime: 'Informe o horário de fechamento.',
       email: 'Informe o e-mail.',
       password: 'Informe a senha.',
+    })
+  })
+
+  it.each([
+    ['20:00', '07:00'],
+    ['08:00', '08:00'],
+  ])('rejects opening at %s and closing at %s', (openingTime, closingTime) => {
+    const result = registerEstablishmentSchema.safeParse({
+      ...valid,
+      openingTime,
+      closingTime,
+    })
+
+    expect(fieldErrors(result)).toEqual({
+      closingTime: 'O fechamento deve ser depois da abertura.',
     })
   })
 

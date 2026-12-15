@@ -18,7 +18,7 @@ export function OfferStatusChip({ offer }: { offer: OfferDTO }) {
       size="small"
       label={OFFER_STATUS_LABELS[status]}
       color={OFFER_STATUS_COLORS[status]}
-      variant={status === 'ACTIVE' ? 'filled' : 'outlined'}
+      variant={status === 'AVAILABLE' ? 'filled' : 'outlined'}
     />
   )
 }

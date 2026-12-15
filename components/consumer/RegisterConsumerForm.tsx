@@ -10,6 +10,7 @@ import { PasswordField } from '@/components/ui/PasswordField'
 import { useRegisterConsumer } from '@/hooks/useConsumers'
 import { CONSUMER_HOME_PATH } from '@/lib/auth/constants'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
+import { formatCpf } from '@/lib/validation/cpf'
 import {
   CONSUMER_FORM_FIELDS,
   type RegisterConsumerFormValues,
@@ -19,6 +20,7 @@ import {
 
 const EMPTY: RegisterConsumerFormValues = {
   name: '',
+  document: '',
   email: '',
   password: '',
 }
@@ -56,6 +58,24 @@ export function RegisterConsumerForm() {
             autoFocus
             error={!!fieldState.error}
             helperText={fieldState.error?.message}
+          />
+        )}
+      />
+      <Controller
+        name="document"
+        control={control}
+        render={({ field, fieldState }) => (
+          <TextField
+            {...field}
+            onChange={(event) => field.onChange(formatCpf(event.target.value))}
+            label="CPF"
+            placeholder="000.000.000-00"
+            error={!!fieldState.error}
+            helperText={
+              fieldState.error?.message ??
+              'Usado para controlar o limite diário de reservas.'
+            }
+            slotProps={{ htmlInput: { inputMode: 'numeric' } }}
           />
         )}
       />

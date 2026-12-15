@@ -30,7 +30,7 @@ export const establishmentKeys = {
 /** Starts a fresh session: nothing cached for a previous account may leak into it. */
 function startSession(
   queryClient: QueryClient,
-  { establishment, token }: EstablishmentAuthResponse
+  { offerer: establishment, token }: EstablishmentAuthResponse
 ) {
   queryClient.clear()
   setSession(token, {

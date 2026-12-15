@@ -30,7 +30,7 @@ describe('ProductOfferCard', () => {
     )
 
     await waitFor(() =>
-      expect(api.createOffer).toHaveBeenCalledWith({ productId: product.id })
+      expect(api.createOffer).toHaveBeenCalledWith({ resourceId: product.id })
     )
     expect(
       await screen.findByText(/oferta publicada: 12 unidades a r\$ 6,93/i)
@@ -70,7 +70,7 @@ describe('ProductOfferCard', () => {
 
     await waitFor(() =>
       expect(api.createOffer).toHaveBeenCalledWith({
-        productId: product.id,
+        resourceId: product.id,
         discountedPrice: 4.95,
         availableQuantity: 5,
         expiresAt: `${futureDeadline}:00`,
@@ -129,7 +129,10 @@ describe('ProductOfferCard', () => {
 
   it('closes the active offer', async () => {
     vi.mocked(api.listOffers).mockResolvedValue([offer])
-    vi.mocked(api.closeOffer).mockResolvedValue({ ...offer, status: 'CLOSED' })
+    vi.mocked(api.closeOffer).mockResolvedValue({
+      ...offer,
+      status: 'WITHDRAWN',
+    })
     const user = userEvent.setup()
     renderWithProviders(<ProductOfferCard product={product} />)
 
@@ -147,7 +150,7 @@ describe('ProductOfferCard', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'offer 55 is not active: current status is CLOSED'
+        'offer 55 is not open: current status is WITHDRAWN'
       )
     )
     const user = userEvent.setup()
@@ -198,7 +201,7 @@ describe('ProductOfferCard', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'product 10 already has an active offer (id 55); close it before publishing another'
+        'resource 10 already has an open offer (id 55); close it before publishing another'
       )
     )
     const user = userEvent.setup()
@@ -246,7 +249,7 @@ describe('ProductOfferCard', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'availableQuantity 12 exceeds the product stock of 4'
+        'availableQuantity 12 exceeds the resource stock of 4'
       )
     )
     const user = userEvent.setup()
@@ -335,8 +338,8 @@ describe('ProductOfferCard', () => {
 
   it('lists the closed offers of the product as history', async () => {
     vi.mocked(api.listOffers).mockResolvedValue([
-      { ...offer, id: 56, status: 'CLOSED', availableQuantity: 0 },
-      { ...offer, id: 57, status: 'CLOSED', availableQuantity: 3 },
+      { ...offer, id: 56, status: 'WITHDRAWN', availableQuantity: 0 },
+      { ...offer, id: 57, status: 'WITHDRAWN', availableQuantity: 3 },
     ])
     renderWithProviders(<ProductOfferCard product={product} />)
 
@@ -349,7 +352,7 @@ describe('ProductOfferCard', () => {
 
   it('ignores the offers of other products', async () => {
     vi.mocked(api.listOffers).mockResolvedValue([
-      { ...offer, id: 58, productId: 99, productName: 'Bolo de cenoura' },
+      { ...offer, id: 58, resourceId: 99, resourceName: 'Bolo de cenoura' },
     ])
     renderWithProviders(<ProductOfferCard product={product} />)
 

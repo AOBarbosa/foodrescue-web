@@ -14,11 +14,11 @@ import { AppError } from './errors'
  * take several seconds. Fails with 422 when the product lacks sales history.
  */
 export async function predictDemand(
-  productId: number
+  resourceId: number
 ): Promise<DemandForecastDTO> {
   return unwrap(
     await apiClient.post<ApiResponse<DemandForecastDTO>>(
-      `/products/${productId}/demand-forecast`
+      `/resources/${resourceId}/demand-forecast`
     )
   )
 }
@@ -28,12 +28,12 @@ export async function predictDemand(
  * (the backend answers that with 404, the same as an unknown product).
  */
 export async function getLatestDemandForecast(
-  productId: number
+  resourceId: number
 ): Promise<DemandForecastDTO | null> {
   try {
     return unwrap(
       await apiClient.get<ApiResponse<DemandForecastDTO>>(
-        `/products/${productId}/demand-forecast/latest`
+        `/resources/${resourceId}/demand-forecast/latest`
       )
     )
   } catch (error) {

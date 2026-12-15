@@ -14,6 +14,9 @@ const valid: ProductFormValues = {
   category: 'Padaria',
   originalPrice: '9,90',
   photoUrl: '',
+  storageTemperature: 'AMBIENT',
+  allergens: [],
+  surpriseBag: false,
 }
 
 function messages(values: ProductFormValues) {
@@ -49,11 +52,18 @@ describe('createProductSchema', () => {
 
   it('requires name, category and price', () => {
     expect(
-      messages({ name: '', category: ' ', originalPrice: '', photoUrl: '' })
+      messages({
+        ...valid,
+        name: '',
+        category: ' ',
+        originalPrice: '',
+        storageTemperature: '',
+      })
     ).toEqual({
       name: 'Informe o nome do produto.',
       category: 'Informe a categoria.',
       originalPrice: 'Informe o preço.',
+      storageTemperature: 'Informe como o produto é armazenado.',
     })
   })
 
@@ -79,6 +89,24 @@ describe('toCreateProductRequest', () => {
       name: 'Pão de forma integral',
       category: 'Padaria',
       originalPrice: 9.9,
+      storageTemperature: 'AMBIENT',
+      allergens: [],
+      surpriseBag: false,
+    })
+  })
+
+  it('sends the food attributes', () => {
+    expect(
+      toCreateProductRequest({
+        ...valid,
+        storageTemperature: 'REFRIGERATED',
+        allergens: ['LACTOSE', 'EGGS'],
+        surpriseBag: true,
+      })
+    ).toMatchObject({
+      storageTemperature: 'REFRIGERATED',
+      allergens: ['LACTOSE', 'EGGS'],
+      surpriseBag: true,
     })
   })
 })

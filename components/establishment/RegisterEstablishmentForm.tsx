@@ -23,6 +23,8 @@ const EMPTY: EstablishmentFormValues = {
   cnpj: '',
   address: '',
   category: '',
+  openingTime: '',
+  closingTime: '',
   email: '',
   password: '',
 }

@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -29,6 +29,12 @@ async function fillForm(user: UserEvent, overrides: { cnpj?: string } = {}) {
   await user.click(screen.getByRole('combobox', { name: /categoria/i }))
   await user.click(await screen.findByRole('option', { name: 'Padaria' }))
   await user.type(screen.getByLabelText(/endereço/i), 'Rua das Flores, 123')
+  fireEvent.change(screen.getByLabelText(/abre às/i), {
+    target: { value: '07:00' },
+  })
+  fireEvent.change(screen.getByLabelText(/fecha às/i), {
+    target: { value: '20:00' },
+  })
   await user.type(screen.getByLabelText(/e-mail/i), 'contato@paoquente.com')
   await user.type(screen.getByLabelText(/^senha/i), 'secret')
 }
@@ -40,7 +46,7 @@ beforeEach(() => {
 describe('RegisterEstablishmentForm', () => {
   it('registers, starts the session and goes to the dashboard', async () => {
     vi.mocked(api.registerEstablishment).mockResolvedValue({
-      establishment,
+      offerer: establishment,
       token: 'jwt',
     })
     const user = userEvent.setup()
@@ -58,6 +64,8 @@ describe('RegisterEstablishmentForm', () => {
       cnpj: '11222333000181',
       address: 'Rua das Flores, 123',
       category: 'BAKERY',
+      openingTime: '07:00',
+      closingTime: '20:00',
       email: 'contato@paoquente.com',
       password: 'secret',
     })

@@ -31,12 +31,12 @@ export async function listWasteRisks({
  * backend answers that with 404, the same as an unknown product).
  */
 export async function getProductWasteRisk(
-  productId: number
+  resourceId: number
 ): Promise<WasteRiskDTO | null> {
   try {
     return unwrap(
       await apiClient.get<ApiResponse<WasteRiskDTO>>(
-        `/products/${productId}/waste-risk`
+        `/resources/${resourceId}/waste-risk`
       )
     )
   } catch (error) {

@@ -51,13 +51,14 @@ describe('InventoryUpdateForm', () => {
       expirationDate: '2026-10-10',
     }
     vi.mocked(api.updateInventory).mockResolvedValue({
-      product: updated,
+      resource: updated,
       expirationDateInPast: false,
     })
     const user = userEvent.setup()
     const { queryClient } = renderWithProviders(
       <InventoryUpdateForm product={product} />
     )
+    queryClient.setQueryData(productKeys.detail(product.id), product)
 
     await user.clear(stockField())
     await user.type(stockField(), '30')
@@ -79,7 +80,7 @@ describe('InventoryUpdateForm', () => {
   it('sends only the stock when the date is left empty (partial update)', async () => {
     const undated = { ...product, expirationDate: null }
     vi.mocked(api.updateInventory).mockResolvedValue({
-      product: { ...undated, stockQuantity: 5 },
+      resource: { ...undated, stockQuantity: 5 },
       expirationDateInPast: false,
     })
     const user = userEvent.setup()
@@ -99,7 +100,7 @@ describe('InventoryUpdateForm', () => {
   it('treats a past expiration date as a warning, not an error', async () => {
     const saved = { ...product, expirationDate: '2026-09-20' }
     vi.mocked(api.updateInventory).mockResolvedValue({
-      product: saved,
+      resource: saved,
       expirationDateInPast: true,
     })
     const user = userEvent.setup()

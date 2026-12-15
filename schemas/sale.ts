@@ -101,11 +101,11 @@ export const SALE_FORM_FIELDS = [
 
 /** Empty optional fields are left out so the backend applies its defaults. */
 export function toRegisterSaleRequest(
-  productId: number,
+  resourceId: number,
   values: SaleFormValues
 ): RegisterSaleRequest {
   return {
-    productId,
+    resourceId,
     quantity: Number(values.quantity),
     ...(values.unitPrice !== ''
       ? { unitPrice: parsePrice(values.unitPrice)! }

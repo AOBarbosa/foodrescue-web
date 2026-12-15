@@ -8,8 +8,11 @@ import {
   Autocomplete,
   Box,
   Button,
+  FormControlLabel,
   InputAdornment,
+  MenuItem,
   Stack,
+  Switch,
   TextField,
 } from '@mui/material'
 import { Controller, useForm } from 'react-hook-form'
@@ -22,6 +25,9 @@ import {
   type ProductFormValues,
   toCreateProductRequest,
 } from '@/schemas/product'
+import { ALLERGENS, STORAGE_TEMPERATURES } from '@/types/product'
+
+import { ALLERGEN_LABELS, STORAGE_TEMPERATURE_LABELS } from './foodLabels'
 
 /** Category is free text; these are only suggestions, merged with the ones already in use. */
 const SUGGESTED_CATEGORIES = [
@@ -42,7 +48,15 @@ export function ProductForm() {
   const [formError, setFormError] = useState<string | null>(null)
   const { control, handleSubmit, setError } = useForm<ProductFormValues>({
     resolver: zodResolver(createProductSchema),
-    defaultValues: { name: '', category: '', originalPrice: '', photoUrl: '' },
+    defaultValues: {
+      name: '',
+      category: '',
+      originalPrice: '',
+      photoUrl: '',
+      storageTemperature: '',
+      allergens: [],
+      surpriseBag: false,
+    },
   })
 
   const categories = useMemo(
@@ -151,6 +165,63 @@ export function ProductForm() {
               placeholder="https://"
               error={!!fieldState.error}
               helperText={fieldState.error?.message}
+              sx={{ gridColumn: { sm: '1 / -1' } }}
+            />
+          )}
+        />
+        <Controller
+          name="storageTemperature"
+          control={control}
+          render={({ field, fieldState }) => (
+            <TextField
+              {...field}
+              select
+              label="Armazenamento"
+              required
+              error={!!fieldState.error}
+              helperText={fieldState.error?.message}
+            >
+              {STORAGE_TEMPERATURES.map((temperature) => (
+                <MenuItem key={temperature} value={temperature}>
+                  {STORAGE_TEMPERATURE_LABELS[temperature]}
+                </MenuItem>
+              ))}
+            </TextField>
+          )}
+        />
+        <Controller
+          name="allergens"
+          control={control}
+          render={({ field }) => (
+            <Autocomplete
+              multiple
+              options={ALLERGENS}
+              value={field.value}
+              onChange={(_, value) => field.onChange(value)}
+              getOptionLabel={(allergen) => ALLERGEN_LABELS[allergen]}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  inputRef={field.ref}
+                  onBlur={field.onBlur}
+                  label="Alergênicos (opcional)"
+                />
+              )}
+            />
+          )}
+        />
+        <Controller
+          name="surpriseBag"
+          control={control}
+          render={({ field }) => (
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={field.value}
+                  onChange={(event) => field.onChange(event.target.checked)}
+                />
+              }
+              label="Sacola surpresa (sempre 75% de desconto)"
               sx={{ gridColumn: { sm: '1 / -1' } }}
             />
           )}

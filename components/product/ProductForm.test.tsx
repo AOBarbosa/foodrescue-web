@@ -25,6 +25,8 @@ async function fillForm(user: UserEvent, price: string) {
     'Padaria'
   )
   await user.type(screen.getByLabelText(/preço original/i), price)
+  await user.click(screen.getByRole('combobox', { name: /armazenamento/i }))
+  await user.click(screen.getByRole('option', { name: 'Refrigerado' }))
 }
 
 beforeEach(() => {
@@ -50,7 +52,28 @@ describe('ProductForm', () => {
       name: 'Pão de forma integral',
       category: 'Padaria',
       originalPrice: 9.9,
+      storageTemperature: 'REFRIGERATED',
+      allergens: [],
+      surpriseBag: false,
     })
+  })
+
+  it('requires the storage temperature', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<ProductForm />)
+
+    await user.type(screen.getByLabelText(/nome do produto/i), 'Pão')
+    await user.type(
+      screen.getByRole('combobox', { name: /categoria/i }),
+      'Padaria'
+    )
+    await user.type(screen.getByLabelText(/preço original/i), '9,90')
+    await user.click(screen.getByRole('button', { name: /cadastrar produto/i }))
+
+    expect(
+      await screen.findByText('Informe como o produto é armazenado.')
+    ).toBeInTheDocument()
+    expect(api.createProduct).not.toHaveBeenCalled()
   })
 
   it.each(['0', '-3'])(

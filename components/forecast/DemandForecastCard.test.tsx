@@ -23,7 +23,7 @@ afterEach(() => {
 describe('DemandForecastCard', () => {
   it('invites to calculate when there is no forecast yet', async () => {
     vi.mocked(api.getLatestDemandForecast).mockResolvedValue(null)
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     expect(
       await screen.findByText(
@@ -37,7 +37,7 @@ describe('DemandForecastCard', () => {
 
   it('shows the latest statistical forecast', async () => {
     vi.mocked(api.getLatestDemandForecast).mockResolvedValue(demandForecast)
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     expect(await screen.findByText('8 unidades')).toBeInTheDocument()
     expect(screen.getByText(/até 22:00 de 26\/09\/2026/)).toBeInTheDocument()
@@ -60,7 +60,7 @@ describe('DemandForecastCard', () => {
       source: 'gemini:gemini-3.8-flash',
       rationale: 'Sábados à tarde vendem mais pães.',
     })
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     expect(
       await screen.findByText('Calculada por IA (Gemini)')
@@ -77,7 +77,7 @@ describe('DemandForecastCard', () => {
       calculatedAt: '2026-09-25T10:00:00',
       forecastUntil: '2026-09-25T22:00:00',
     })
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     expect(
       await screen.findByText(/já passou do horário de fechamento/)
@@ -88,7 +88,7 @@ describe('DemandForecastCard', () => {
     vi.mocked(api.getLatestDemandForecast).mockResolvedValue(null)
     vi.mocked(api.predictDemand).mockResolvedValue(demandForecast)
     const user = userEvent.setup()
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     await user.click(
       await screen.findByRole('button', { name: /calcular previsão/i })
@@ -109,7 +109,7 @@ describe('DemandForecastCard', () => {
       )
     )
     const user = userEvent.setup()
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     await user.click(
       await screen.findByRole('button', { name: /calcular previsão/i })
@@ -128,7 +128,7 @@ describe('DemandForecastCard', () => {
       apiError(500, 'INTERNAL_ERROR')
     )
     const user = userEvent.setup()
-    renderWithProviders(<DemandForecastCard productId={10} />)
+    renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     await user.click(
       await screen.findByRole('button', { name: /calcular previsão/i })

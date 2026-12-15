@@ -33,6 +33,10 @@ const category = z
     }
   )
 
+/** `HH:mm`, as an `<input type="time">` gives it. */
+const time = (message: string) =>
+  z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, { message })
+
 const establishmentFields = {
   name: requiredText('Informe o nome do estabelecimento.'),
   cnpj: requiredText('Informe o CNPJ.').refine(isValidCnpj, {
@@ -40,19 +44,38 @@ const establishmentFields = {
   }),
   address: requiredText('Informe o endereço.'),
   category,
+  openingTime: time('Informe o horário de abertura.'),
+  closingTime: time('Informe o horário de fechamento.'),
   email,
 }
 
-export const registerEstablishmentSchema = z.object({
-  ...establishmentFields,
-  password: z.string().min(1, 'Informe a senha.'),
-})
+/** Mirrors the backend rule: the opening time must be before the closing time. */
+function opensBeforeClosing(values: {
+  openingTime: string
+  closingTime: string
+}) {
+  return values.openingTime.slice(0, 5) < values.closingTime.slice(0, 5)
+}
+
+const OPENS_BEFORE_CLOSING = {
+  message: 'O fechamento deve ser depois da abertura.',
+  path: ['closingTime'],
+}
+
+export const registerEstablishmentSchema = z
+  .object({
+    ...establishmentFields,
+    password: z.string().min(1, 'Informe a senha.'),
+  })
+  .refine(opensBeforeClosing, OPENS_BEFORE_CLOSING)
 
 /** Same fields as registration; a blank password keeps the current one. */
-export const updateEstablishmentSchema = z.object({
-  ...establishmentFields,
-  password: z.string(),
-})
+export const updateEstablishmentSchema = z
+  .object({
+    ...establishmentFields,
+    password: z.string(),
+  })
+  .refine(opensBeforeClosing, OPENS_BEFORE_CLOSING)
 
 export const loginSchema = z.object({
   email,
@@ -70,6 +93,8 @@ export const ESTABLISHMENT_FORM_FIELDS = [
   'cnpj',
   'address',
   'category',
+  'openingTime',
+  'closingTime',
   'email',
   'password',
 ] as const satisfies readonly (keyof EstablishmentFormValues)[]

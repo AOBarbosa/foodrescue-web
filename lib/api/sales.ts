@@ -29,13 +29,13 @@ export async function getSale(id: number): Promise<SaleDTO> {
 
 /** Sales of one product within a period, oldest first. */
 export async function listSales({
-  productId,
+  resourceId,
   startDate,
   endDate,
 }: SaleHistoryQuery): Promise<SaleDTO[]> {
   return unwrap(
     await apiClient.get<ApiResponse<SaleDTO[]>>('/sales', {
-      params: { productId, startDate, endDate },
+      params: { resourceId, startDate, endDate },
     })
   )
 }

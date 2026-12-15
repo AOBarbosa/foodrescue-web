@@ -13,9 +13,9 @@ vi.mock('@/lib/api/offers')
 const closedOffer = {
   ...offer,
   id: 56,
-  productId: 99,
-  productName: 'Bolo de cenoura',
-  status: 'CLOSED' as const,
+  resourceId: 99,
+  resourceName: 'Bolo de cenoura',
+  status: 'WITHDRAWN' as const,
   availableQuantity: 0,
 }
 
@@ -32,7 +32,7 @@ describe('OfferList', () => {
 
     renderWithProviders(<OfferList />)
 
-    expect(await screen.findByText(offer.productName)).toBeInTheDocument()
+    expect(await screen.findByText(offer.resourceName)).toBeInTheDocument()
     expect(screen.getByText('R$ 6,93')).toBeInTheDocument()
     expect(screen.getByText('−30%')).toBeInTheDocument()
     expect(screen.getByText('Ativa')).toBeInTheDocument()
@@ -46,8 +46,8 @@ describe('OfferList', () => {
     renderWithProviders(<OfferList />)
 
     expect(
-      await screen.findByRole('link', { name: offer.productName })
-    ).toHaveAttribute('href', `/dashboard/products/${offer.productId}`)
+      await screen.findByRole('link', { name: offer.resourceName })
+    ).toHaveAttribute('href', `/dashboard/products/${offer.resourceId}`)
   })
 
   it('shows the closed offers once the filter is turned off', async () => {
@@ -75,7 +75,10 @@ describe('OfferList', () => {
 
   it('closes an offer from the panel', async () => {
     vi.mocked(api.listOffers).mockResolvedValue([offer])
-    vi.mocked(api.closeOffer).mockResolvedValue({ ...offer, status: 'CLOSED' })
+    vi.mocked(api.closeOffer).mockResolvedValue({
+      ...offer,
+      status: 'WITHDRAWN',
+    })
     const user = userEvent.setup()
     renderWithProviders(<OfferList />)
 
@@ -108,7 +111,7 @@ describe('OfferList', () => {
   it('marks the already highlighted rows and drops their action', async () => {
     vi.mocked(api.listOffers).mockResolvedValue([
       { ...offer, priority: true },
-      { ...offer, id: 57, productName: 'Sonho de creme' },
+      { ...offer, id: 57, resourceName: 'Sonho de creme' },
     ])
 
     renderWithProviders(<OfferList />)
@@ -171,7 +174,7 @@ describe('OfferList', () => {
     vi.mocked(api.listOffers).mockResolvedValue([offer])
     await user.click(screen.getByRole('button', { name: /tentar novamente/i }))
 
-    expect(await screen.findByText(offer.productName)).toBeInTheDocument()
+    expect(await screen.findByText(offer.resourceName)).toBeInTheDocument()
     expect(activeOnlySwitch()).toBeChecked()
   })
 })

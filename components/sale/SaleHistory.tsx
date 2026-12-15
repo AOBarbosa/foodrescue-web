@@ -44,13 +44,13 @@ function summarize(sales: SaleDTO[]): string {
   return `${sales.length} ${sales.length === 1 ? 'venda' : 'vendas'} · ${units} ${units === 1 ? 'unidade' : 'unidades'} · ${formatCurrency(revenue)}`
 }
 
-export function SaleHistory({ productId }: { productId: number }) {
+export function SaleHistory({ resourceId }: { resourceId: number }) {
   const [range, setRange] = useState<PeriodRange>(defaultPeriodRange)
   // Only a valid period reaches the query, so an invalid date being typed
   // does not throw away the results already on screen.
   const [period, setPeriod] = useState<SalePeriod>(() => toSalePeriod(range))
   const rangeError = describeRangeError(range)
-  const { data, isPending, error, refetch } = useSaleHistory(productId, period)
+  const { data, isPending, error, refetch } = useSaleHistory(resourceId, period)
   const sales = useMemo(() => data ?? [], [data])
   const [page, setPage] = useState(0)
   // Clamped: the list may shrink under the current page when it is refetched.

@@ -16,7 +16,7 @@ beforeEach(() => {
 describe('WasteRiskCard', () => {
   it('asks for a forecast when the product was never forecast', async () => {
     vi.mocked(api.getProductWasteRisk).mockResolvedValue(null)
-    renderWithProviders(<WasteRiskCard productId={10} />)
+    renderWithProviders(<WasteRiskCard resourceId={10} />)
 
     expect(
       await screen.findByText(/calcule a previsão de demanda deste produto/i)
@@ -25,7 +25,7 @@ describe('WasteRiskCard', () => {
 
   it('flags a product above the threshold', async () => {
     vi.mocked(api.getProductWasteRisk).mockResolvedValue(wasteRisk)
-    renderWithProviders(<WasteRiskCard productId={10} />)
+    renderWithProviders(<WasteRiskCard resourceId={10} />)
 
     expect(await screen.findByText('75%')).toBeInTheDocument()
     expect(screen.getByText('Em risco')).toBeInTheDocument()
@@ -47,7 +47,7 @@ describe('WasteRiskCard', () => {
       riskPercentage: 0,
       atRisk: false,
     })
-    renderWithProviders(<WasteRiskCard productId={10} />)
+    renderWithProviders(<WasteRiskCard resourceId={10} />)
 
     expect(await screen.findByText('0%')).toBeInTheDocument()
     expect(screen.getByText('Sob controle')).toBeInTheDocument()
@@ -59,7 +59,7 @@ describe('WasteRiskCard', () => {
     vi.mocked(api.getProductWasteRisk).mockRejectedValue(
       apiError(500, 'INTERNAL_ERROR')
     )
-    renderWithProviders(<WasteRiskCard productId={10} />)
+    renderWithProviders(<WasteRiskCard resourceId={10} />)
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       /erro no servidor/i

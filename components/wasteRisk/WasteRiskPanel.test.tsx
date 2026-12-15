@@ -16,8 +16,8 @@ vi.mock('@/lib/api/wasteRisks')
 
 const safe = {
   ...wasteRisk,
-  productId: 11,
-  productName: 'Bolo de milho',
+  resourceId: 11,
+  resourceName: 'Bolo de milho',
   stockQuantity: 4,
   predictedQuantity: 6,
   expectedSurplus: 0,

@@ -23,13 +23,14 @@ beforeEach(() => {
 describe('RegisterConsumerForm', () => {
   it('registers a consumer, starts a CONSUMER session and navigates to /offers', async () => {
     vi.mocked(api.registerConsumer).mockResolvedValue({
-      consumer,
+      beneficiary: consumer,
       token: 'consumer-jwt',
     })
     const user = userEvent.setup()
     renderWithProviders(<RegisterConsumerForm />)
 
     await user.type(screen.getByLabelText(/nome/i), consumer.name)
+    await user.type(screen.getByLabelText(/cpf/i), consumer.document)
     await user.type(screen.getByLabelText(/e-mail/i), consumer.email)
     await user.type(screen.getByLabelText(/^senha/i), 'secret')
     await user.click(screen.getByRole('button', { name: /criar conta/i }))
@@ -37,6 +38,7 @@ describe('RegisterConsumerForm', () => {
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/offers'))
     expect(api.registerConsumer).toHaveBeenCalledWith({
       name: consumer.name,
+      document: consumer.document,
       email: consumer.email,
       password: 'secret',
     })
@@ -61,6 +63,7 @@ describe('RegisterConsumerForm', () => {
     renderWithProviders(<RegisterConsumerForm />)
 
     await user.type(screen.getByLabelText(/nome/i), consumer.name)
+    await user.type(screen.getByLabelText(/cpf/i), consumer.document)
     await user.type(screen.getByLabelText(/e-mail/i), consumer.email)
     await user.type(screen.getByLabelText(/^senha/i), 'secret')
     await user.click(screen.getByRole('button', { name: /criar conta/i }))

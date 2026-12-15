@@ -20,7 +20,7 @@ beforeEach(() => {
 describe('ProductDetails', () => {
   it('shows the product', async () => {
     vi.mocked(api.getProduct).mockResolvedValue(product)
-    renderWithProviders(<ProductDetails productId={product.id} />)
+    renderWithProviders(<ProductDetails resourceId={product.id} />)
 
     expect(
       await screen.findByRole('heading', { name: product.name, level: 1 })
@@ -34,7 +34,7 @@ describe('ProductDetails', () => {
     vi.mocked(api.getProduct).mockRejectedValue(
       apiError(404, 'ENTITY_NOT_FOUND')
     )
-    renderWithProviders(<ProductDetails productId={999} />)
+    renderWithProviders(<ProductDetails resourceId={999} />)
 
     expect(
       await screen.findByText('Produto não encontrado')

@@ -71,7 +71,7 @@ describe('HighlightOfferButton', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'offer 55 is not active: current status is CLOSED'
+        'offer 55 is not open: current status is WITHDRAWN'
       )
     )
     const user = userEvent.setup()

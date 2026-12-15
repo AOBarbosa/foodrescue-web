@@ -115,11 +115,11 @@ export const OFFER_FORM_FIELDS = [
 
 /** Empty optional fields are left out so the backend applies its defaults. */
 export function toCreateOfferRequest(
-  productId: number,
+  resourceId: number,
   values: OfferFormValues
 ): CreateOfferRequest {
   return {
-    productId,
+    resourceId,
     ...(values.discountedPrice !== ''
       ? { discountedPrice: parsePrice(values.discountedPrice)! }
       : {}),

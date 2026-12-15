@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
+import { discountRecommendation } from '@/test/fixtures'
+
 import {
   changedThePrice,
+  hasNoDiscount,
   isAlreadyPending,
   isNotPending,
+  noDiscountLabel,
   parseNotAtRisk,
+  recommendationTitle,
   STATUS_LABELS,
 } from './describe'
 
@@ -65,5 +70,28 @@ describe('isNotPending', () => {
       )
     ).toBe(true)
     expect(isNotPending('decision must be informed')).toBe(false)
+  })
+})
+
+describe('recommendations without a discount (UC10)', () => {
+  const base = { suggestedPercentage: null, previousRecommendationId: 1 }
+
+  it('treats priority and donation as not changing the price', () => {
+    expect(hasNoDiscount({ ...base, type: 'SURPLUS_DESTINATION' })).toBe(true)
+    expect(hasNoDiscount({ ...base, type: 'DONATION' })).toBe(true)
+    expect(hasNoDiscount({ type: 'DISCOUNT', suggestedPercentage: 20 })).toBe(
+      false
+    )
+  })
+
+  it('labels and titles a donation apart from a priority', () => {
+    expect(noDiscountLabel({ type: 'DONATION' })).toBe('Doação')
+    expect(noDiscountLabel({ type: 'SURPLUS_DESTINATION' })).toBe('Prioridade')
+    expect(
+      recommendationTitle({
+        ...discountRecommendation,
+        type: 'DONATION',
+      })
+    ).toBe('Doar o excedente')
   })
 })

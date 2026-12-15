@@ -86,7 +86,7 @@ describe('registerSaleSchema', () => {
 describe('toRegisterSaleRequest', () => {
   it('omits the optional fields when they are empty', () => {
     expect(toRegisterSaleRequest(10, valid)).toEqual({
-      productId: 10,
+      resourceId: 10,
       quantity: 3,
     })
   })
@@ -99,7 +99,7 @@ describe('toRegisterSaleRequest', () => {
         soldAt: '2026-09-24T09:00',
       })
     ).toEqual({
-      productId: 10,
+      resourceId: 10,
       quantity: 2,
       unitPrice: 12.5,
       soldAt: '2026-09-24T09:00:00',

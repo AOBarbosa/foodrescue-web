@@ -89,7 +89,7 @@ export function HighlightOfferButton({
         </DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {offer.productName} passa a aparecer antes das outras ofertas para
+            {offer.resourceName} passa a aparecer antes das outras ofertas para
             os consumidores. O destaque não pode ser desfeito: ele dura até a
             oferta ser encerrada ou vencer o prazo.
           </DialogContentText>

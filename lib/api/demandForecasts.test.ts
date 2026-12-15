@@ -24,7 +24,7 @@ describe('getLatestDemandForecast', () => {
 
     await expect(getLatestDemandForecast(10)).resolves.toEqual(demandForecast)
     expect(apiClient.get).toHaveBeenCalledWith(
-      '/products/10/demand-forecast/latest'
+      '/resources/10/demand-forecast/latest'
     )
   })
 
@@ -50,6 +50,6 @@ describe('predictDemand', () => {
     vi.mocked(apiClient.post).mockResolvedValue(envelope(demandForecast))
 
     await expect(predictDemand(10)).resolves.toEqual(demandForecast)
-    expect(apiClient.post).toHaveBeenCalledWith('/products/10/demand-forecast')
+    expect(apiClient.post).toHaveBeenCalledWith('/resources/10/demand-forecast')
   })
 })

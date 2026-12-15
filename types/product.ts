@@ -1,3 +1,29 @@
+/**
+ * FoodRescue's resource: mirrors `FoodItemDTO` and `RegisterFoodItemDTO`
+ * (routes under `/food-items`). The fields up to `modificationDate` are the
+ * framework's `PerishableResource`; the rest are food-specific.
+ */
+export const STORAGE_TEMPERATURES = [
+  'AMBIENT',
+  'REFRIGERATED',
+  'HEATED',
+] as const
+
+export type StorageTemperature = (typeof STORAGE_TEMPERATURES)[number]
+
+export const ALLERGENS = [
+  'GLUTEN',
+  'LACTOSE',
+  'EGGS',
+  'NUTS',
+  'PEANUTS',
+  'SOY',
+  'FISH',
+  'SHELLFISH',
+] as const
+
+export type Allergen = (typeof ALLERGENS)[number]
+
 export type ProductDTO = {
   id: number
   name: string
@@ -10,9 +36,13 @@ export type ProductDTO = {
   stockQuantity: number
   /** `yyyy-MM-dd` */
   expirationDate: string | null
-  establishmentId: number
+  offererId: number
   /** ISO local datetime */
   modificationDate: string | null
+  allergens: Allergen[]
+  storageTemperature: StorageTemperature
+  /** Surprise bags are always 75% off (FoodItemPricingPolicy). */
+  surpriseBag: boolean
 }
 
 export type CreateProductRequest = {
@@ -20,6 +50,9 @@ export type CreateProductRequest = {
   category: string
   originalPrice: number
   photoUrl?: string
+  allergens: Allergen[]
+  storageTemperature: StorageTemperature
+  surpriseBag: boolean
 }
 
 /** At least one of the two fields must be present. */
@@ -29,8 +62,9 @@ export type UpdateInventoryRequest = {
   expirationDate?: string
 }
 
+/** Mirrors `ResourceInventoryUpdateDTO`: the framework returns the generic resource fields. */
 export type UpdateInventoryResponse = {
-  product: ProductDTO
+  resource: Omit<ProductDTO, 'allergens' | 'storageTemperature' | 'surpriseBag'>
   /** Not an error: the backend saves it and only flags it. */
   expirationDateInPast: boolean
 }

@@ -66,3 +66,8 @@ const percent = new Intl.NumberFormat('pt-BR', {
 export function formatPercent(value: number): string {
   return percent.format(value / 100)
 }
+
+/** A clock time (Java `LocalTime`, `08:00:00` or `08:00`) → `08:00`. */
+export function formatClockTime(value: string): string {
+  return value.slice(0, 5)
+}

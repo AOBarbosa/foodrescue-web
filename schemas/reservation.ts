@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
-import type { ReserveOfferRequest } from '@/types/offerOrder'
+import type {
+  ConfirmPickupRequest,
+  ReserveOfferRequest,
+} from '@/types/reservation'
 
 /*
  * Client-side mirror of ReserveOfferRequest (@NotNull, @Positive) and the
@@ -62,4 +65,29 @@ export function toReserveOfferRequest(
     offerId,
     quantity: Number(values.quantity),
   }
+}
+
+/*
+ * Client-side mirror of ConfirmPickupRequest (@NotBlank pickupCode). Whether
+ * the code matches is only known by the backend (422 "pickup code does not
+ * match").
+ */
+export const confirmPickupSchema = z.object({
+  pickupCode: z
+    .string()
+    .trim()
+    .min(1, { error: 'Informe o código que o cliente mostrou.' }),
+})
+
+export type ConfirmPickupFormValues = z.infer<typeof confirmPickupSchema>
+
+export const CONFIRM_PICKUP_FORM_FIELDS = [
+  'pickupCode',
+] as const satisfies readonly (keyof ConfirmPickupFormValues)[]
+
+/** Codes are shown in upper case; typing them in lower case still matches. */
+export function toConfirmPickupRequest(
+  values: ConfirmPickupFormValues
+): ConfirmPickupRequest {
+  return { pickupCode: values.pickupCode.trim().toUpperCase() }
 }

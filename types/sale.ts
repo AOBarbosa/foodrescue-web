@@ -2,7 +2,7 @@
 
 export type SaleDTO = {
   id: number
-  productId: number
+  resourceId: number
   quantity: number
   unitPrice: number
   /** `quantity * unitPrice`, calculated by the backend. */
@@ -14,7 +14,7 @@ export type SaleDTO = {
 }
 
 export type RegisterSaleRequest = {
-  productId: number
+  resourceId: number
   quantity: number
   /** Defaults to the product's `currentPrice` when omitted. */
   unitPrice?: number
@@ -35,4 +35,4 @@ export type SalePeriod = {
   endDate: string
 }
 
-export type SaleHistoryQuery = SalePeriod & { productId: number }
+export type SaleHistoryQuery = SalePeriod & { resourceId: number }

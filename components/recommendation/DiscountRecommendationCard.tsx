@@ -23,8 +23,9 @@ import { AppError } from '@/lib/api/errors'
 import { formatCurrency, formatDateTime, formatPercent } from '@/lib/format'
 import {
   changedThePrice,
+  hasNoDiscount,
   isAlreadyPending,
-  isPriority,
+  noDiscountLabel,
   parseNotAtRisk,
   recommendationTitle,
 } from '@/lib/recommendation/describe'
@@ -113,14 +114,14 @@ function History({ answered }: { answered: DiscountRecommendationDTO[] }) {
           >
             <RecommendationStatusChip status={recommendation.status} />
             <Typography variant="body2">
-              {isPriority(recommendation) ||
+              {hasNoDiscount(recommendation) ||
               recommendation.suggestedPercentage === null
-                ? 'Prioridade'
+                ? noDiscountLabel(recommendation)
                 : formatPercent(recommendation.suggestedPercentage)}
             </Typography>
             <Typography variant="body2" color="text.secondary">
               {changedThePrice(recommendation.status) &&
-              !isPriority(recommendation)
+              !hasNoDiscount(recommendation)
                 ? `preço para ${formatCurrency(recommendation.priceWithDiscount)}`
                 : 'preço mantido'}
             </Typography>
@@ -138,13 +139,13 @@ function History({ answered }: { answered: DiscountRecommendationDTO[] }) {
 
 /** UC07: suggested discount for a product at risk, and the answer to it. */
 export function DiscountRecommendationCard({
-  productId,
+  resourceId,
 }: {
-  productId: number
+  resourceId: number
 }) {
   const { data, isPending, error, refetch } =
-    useProductRecommendations(productId)
-  const recommend = useRecommendDiscount(productId)
+    useProductRecommendations(resourceId)
+  const recommend = useRecommendDiscount(resourceId)
 
   const recommendations = useMemo(() => data ?? [], [data])
   // The backend returns them newest first, so the pending one (at most one per

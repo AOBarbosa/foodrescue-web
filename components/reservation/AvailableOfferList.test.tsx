@@ -2,13 +2,13 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import * as api from '@/lib/api/offerOrders'
-import { apiError, availableOffer, offerOrder } from '@/test/fixtures'
+import * as api from '@/lib/api/reservations'
+import { apiError, availableOffer, reservation } from '@/test/fixtures'
 import { renderWithProviders } from '@/test/render'
 
 import { AvailableOfferList } from './AvailableOfferList'
 
-vi.mock('@/lib/api/offerOrders')
+vi.mock('@/lib/api/reservations')
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -29,7 +29,7 @@ describe('AvailableOfferList', () => {
       { ...availableOffer, priority: true },
     ])
     vi.mocked(api.reserveOffer).mockResolvedValue({
-      ...offerOrder,
+      ...reservation,
       quantity: 3,
       totalPrice: 15.6,
     })
@@ -37,7 +37,7 @@ describe('AvailableOfferList', () => {
     renderWithProviders(<AvailableOfferList />)
 
     expect(
-      await screen.findByRole('heading', { name: availableOffer.productName })
+      await screen.findByRole('heading', { name: availableOffer.resourceName })
     ).toBeInTheDocument()
     expect(screen.getByText('Em destaque')).toBeInTheDocument()
     expect(screen.getByText(/6 unidades disponíveis/i)).toBeInTheDocument()

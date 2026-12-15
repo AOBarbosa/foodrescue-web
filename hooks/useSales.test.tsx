@@ -30,7 +30,7 @@ describe('useSaleHistory', () => {
 
     await waitFor(() => expect(result.current.data).toEqual([sale]))
     expect(api.listSales).toHaveBeenCalledWith({
-      productId: product.id,
+      resourceId: product.id,
       ...period,
     })
   })
@@ -48,7 +48,7 @@ describe('useRegisterSale', () => {
     queryClient.setQueryData(saleKeys.history(product.id, period), [])
     queryClient.setQueryData(wasteRiskKeys.list(true), [])
     await act(() =>
-      result.current.mutateAsync({ productId: product.id, quantity: 3 })
+      result.current.mutateAsync({ resourceId: product.id, quantity: 3 })
     )
 
     expect(
@@ -76,7 +76,7 @@ describe('useRegisterSale', () => {
     )
     await act(async () => {
       await expect(
-        result.current.mutateAsync({ productId: product.id, quantity: 99 })
+        result.current.mutateAsync({ resourceId: product.id, quantity: 99 })
       ).rejects.toMatchObject({ status: 422, code: 'BUSINESS_RULE_VIOLATION' })
     })
   })

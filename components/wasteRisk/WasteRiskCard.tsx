@@ -39,13 +39,13 @@ function RiskDetails({ risk }: { risk: WasteRiskDTO }) {
 }
 
 /** UC06: how much of the current stock is expected to be left over. */
-export function WasteRiskCard({ productId }: { productId: number }) {
+export function WasteRiskCard({ resourceId }: { resourceId: number }) {
   const {
     data: risk,
     isPending,
     error,
     refetch,
-  } = useProductWasteRisk(productId)
+  } = useProductWasteRisk(resourceId)
 
   return (
     <Card

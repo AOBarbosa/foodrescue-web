@@ -1,19 +1,19 @@
 import { act, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import * as api from '@/lib/api/offerOrders'
-import { apiError, availableOffer, offerOrder } from '@/test/fixtures'
+import * as api from '@/lib/api/reservations'
+import { apiError, availableOffer, reservation } from '@/test/fixtures'
 import { renderHookWithProviders } from '@/test/render'
 
 import {
-  offerOrderKeys,
+  reservationKeys,
   useAvailableOffers,
-  useOfferOrder,
-  useOfferOrders,
+  useReservation,
+  useReservations,
   useReserveOffer,
-} from './useOfferOrders'
+} from './useReservations'
 
-vi.mock('@/lib/api/offerOrders')
+vi.mock('@/lib/api/reservations')
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -30,37 +30,39 @@ describe('useAvailableOffers', () => {
   })
 })
 
-describe('useOfferOrders & useOfferOrder', () => {
+describe('useReservations & useReservation', () => {
   it('lists the reservations of the authenticated consumer', async () => {
-    vi.mocked(api.listOfferOrders).mockResolvedValue([offerOrder])
+    vi.mocked(api.listReservations).mockResolvedValue([reservation])
 
-    const { result } = renderHookWithProviders(() => useOfferOrders())
+    const { result } = renderHookWithProviders(() => useReservations())
 
-    await waitFor(() => expect(result.current.data).toEqual([offerOrder]))
-    expect(api.listOfferOrders).toHaveBeenCalledOnce()
+    await waitFor(() => expect(result.current.data).toEqual([reservation]))
+    expect(api.listReservations).toHaveBeenCalledOnce()
   })
 
   it('fetches a specific reservation when id is provided', async () => {
-    vi.mocked(api.getOfferOrder).mockResolvedValue(offerOrder)
+    vi.mocked(api.getReservation).mockResolvedValue(reservation)
 
     const { result } = renderHookWithProviders(() =>
-      useOfferOrder(offerOrder.id)
+      useReservation(reservation.id)
     )
 
-    await waitFor(() => expect(result.current.data).toEqual(offerOrder))
-    expect(api.getOfferOrder).toHaveBeenCalledWith(offerOrder.id)
+    await waitFor(() => expect(result.current.data).toEqual(reservation))
+    expect(api.getReservation).toHaveBeenCalledWith(reservation.id)
   })
 })
 
 describe('useReserveOffer', () => {
   it('invalidates available offers and the consumer order list on success', async () => {
-    vi.mocked(api.reserveOffer).mockResolvedValue(offerOrder)
+    vi.mocked(api.reserveOffer).mockResolvedValue(reservation)
 
     const { result, queryClient } = renderHookWithProviders(() =>
       useReserveOffer()
     )
-    queryClient.setQueryData(offerOrderKeys.availableOffers(), [availableOffer])
-    queryClient.setQueryData(offerOrderKeys.list(), [])
+    queryClient.setQueryData(reservationKeys.availableOffers(), [
+      availableOffer,
+    ])
+    queryClient.setQueryData(reservationKeys.list(), [])
 
     await act(() =>
       result.current.mutateAsync({
@@ -70,10 +72,11 @@ describe('useReserveOffer', () => {
     )
 
     expect(
-      queryClient.getQueryState(offerOrderKeys.availableOffers())?.isInvalidated
+      queryClient.getQueryState(reservationKeys.availableOffers())
+        ?.isInvalidated
     ).toBe(true)
     expect(
-      queryClient.getQueryState(offerOrderKeys.list())?.isInvalidated
+      queryClient.getQueryState(reservationKeys.list())?.isInvalidated
     ).toBe(true)
   })
 
@@ -85,7 +88,9 @@ describe('useReserveOffer', () => {
     const { result, queryClient } = renderHookWithProviders(() =>
       useReserveOffer()
     )
-    queryClient.setQueryData(offerOrderKeys.availableOffers(), [availableOffer])
+    queryClient.setQueryData(reservationKeys.availableOffers(), [
+      availableOffer,
+    ])
 
     await act(async () => {
       await expect(
@@ -97,7 +102,8 @@ describe('useReserveOffer', () => {
     })
 
     expect(
-      queryClient.getQueryState(offerOrderKeys.availableOffers())?.isInvalidated
+      queryClient.getQueryState(reservationKeys.availableOffers())
+        ?.isInvalidated
     ).toBe(true)
   })
 })

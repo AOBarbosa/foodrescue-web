@@ -12,7 +12,7 @@ export async function registerConsumer(
 ): Promise<ConsumerAuthResponse> {
   return unwrap(
     await apiClient.post<ApiResponse<ConsumerAuthResponse>>(
-      '/consumers',
+      '/beneficiaries',
       request
     )
   )
@@ -23,7 +23,7 @@ export async function loginConsumer(
 ): Promise<ConsumerAuthResponse> {
   return unwrap(
     await apiClient.post<ApiResponse<ConsumerAuthResponse>>(
-      '/consumers/login',
+      '/beneficiaries/login',
       request
     )
   )

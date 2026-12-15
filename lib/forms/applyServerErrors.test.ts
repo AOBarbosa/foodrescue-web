@@ -67,6 +67,24 @@ describe('applyServerErrors', () => {
     )
   })
 
+  it('shows a translated rule that is not about a form field as the form-level message', () => {
+    const setError = vi.fn()
+    const error = apiError(422, 'VALIDATION_ERROR', [
+      {
+        field: 'offerId',
+        message: 'pickup only during business hours (07:00-20:00)',
+        code: 'OUTSIDE_BUSINESS_HOURS',
+      },
+    ])
+
+    const alert = applyServerErrors<Form>(error, setError, fields)
+
+    expect(setError).not.toHaveBeenCalled()
+    expect(alert).toBe(
+      'Reservas só podem ser feitas durante o horário de funcionamento.'
+    )
+  })
+
   it('returns a form-level message for errors without sub-errors', () => {
     const alert = applyServerErrors<Form>(
       apiError(422, 'BUSINESS_RULE_VIOLATION'),

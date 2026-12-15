@@ -12,16 +12,18 @@ export type RecommendationStatus = (typeof RECOMMENDATION_STATUSES)[number]
 
 /**
  * UC10 follow-ups: `DISCOUNT` is an additional discount;
- * `SURPLUS_DESTINATION` (no percentage) means giving the offer priority.
+ * `SURPLUS_DESTINATION` (no percentage) means giving the offer priority;
+ * `DONATION` (no percentage) means donating what is left, which takes the
+ * remaining stock off sale once accepted.
  */
-export type RecommendationType = 'DISCOUNT' | 'SURPLUS_DESTINATION'
+export type RecommendationType = 'DISCOUNT' | 'SURPLUS_DESTINATION' | 'DONATION'
 
 export type RecommendationDecision = 'ACCEPT' | 'ADJUST' | 'REFUSE'
 
 export type DiscountRecommendationDTO = {
   id: number
-  productId: number
-  productName: string
+  resourceId: number
+  resourceName: string
   type: RecommendationType
   /** 0–100, not 0–1. */
   suggestedPercentage: number | null

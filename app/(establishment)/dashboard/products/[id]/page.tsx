@@ -10,8 +10,8 @@ export default async function ProductPage({
   searchParams,
 }: PageProps<'/dashboard/products/[id]'>) {
   const [{ id }, { created }] = await Promise.all([params, searchParams])
-  const productId = Number(id)
-  if (!Number.isInteger(productId) || productId <= 0) notFound()
+  const resourceId = Number(id)
+  if (!Number.isInteger(resourceId) || resourceId <= 0) notFound()
 
-  return <ProductDetails productId={productId} created={created === '1'} />
+  return <ProductDetails resourceId={resourceId} created={created === '1'} />
 }

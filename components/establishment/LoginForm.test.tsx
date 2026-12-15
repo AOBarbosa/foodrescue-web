@@ -23,7 +23,7 @@ beforeEach(() => {
 describe('LoginForm', () => {
   it('logs in and returns to the requested dashboard page', async () => {
     vi.mocked(api.loginEstablishment).mockResolvedValue({
-      establishment,
+      offerer: establishment,
       token: 'jwt',
     })
     const user = userEvent.setup()

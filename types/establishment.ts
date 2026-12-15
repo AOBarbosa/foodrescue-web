@@ -7,13 +7,19 @@ export const ESTABLISHMENT_CATEGORIES = [
 
 export type EstablishmentCategory = (typeof ESTABLISHMENT_CATEGORIES)[number]
 
-/** `password` is always `null` on the way out: the backend never returns it. */
+/**
+ * Mirrors `OffererDTO`. `password` is always `null` on the way out: the
+ * backend never returns it. Times are `HH:mm` or `HH:mm:ss` (Java `LocalTime`).
+ */
 export type EstablishmentDTO = {
   id: number
   name: string
   cnpj: string
   address: string
   category: EstablishmentCategory
+  /** Opening time; must be before `closingTime`. */
+  openingTime: string
+  closingTime: string
   email: string
   password: null
 }
@@ -23,6 +29,8 @@ export type RegisterEstablishmentRequest = {
   cnpj: string
   address: string
   category: EstablishmentCategory
+  openingTime: string
+  closingTime: string
   email: string
   password: string
 }
@@ -40,7 +48,8 @@ export type LoginRequest = {
   password: string
 }
 
+/** Mirrors `OffererAuthResponse`. */
 export type EstablishmentAuthResponse = {
-  establishment: EstablishmentDTO
+  offerer: EstablishmentDTO
   token: string
 }

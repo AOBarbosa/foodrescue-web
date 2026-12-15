@@ -33,7 +33,18 @@ const MESSAGES_BY_SUB_ERROR_CODE: Record<string, string> = {
   UNIT_PRICE_NOT_POSITIVE: 'O preço deve ser maior que zero.',
   SOLD_AT_NULL: 'Informe a data e a hora da venda.',
   SOLD_AT_IN_FUTURE: 'A venda não pode estar no futuro.',
-  OFFER_WITHOUT_PRODUCT: 'Informe o produto da oferta.',
+  OFFER_WITHOUT_RESOURCE: 'Informe o item da oferta.',
+  ORIGINAL_PRICE_NOT_POSITIVE: 'O preço deve ser maior que zero.',
+  INVALID_CPF: 'CPF inválido.',
+  CPF_ALREADY_EXISTS: 'Este CPF já está cadastrado.',
+  INVALID_CATEGORY: 'Categoria não aceita.',
+  INVALID_BUSINESS_HOURS: 'O fechamento deve ser depois da abertura.',
+  RESCUE_QUOTA_EXCEEDED: 'Você atingiu o limite diário de reservas.',
+  OUTSIDE_BUSINESS_HOURS:
+    'Reservas só podem ser feitas durante o horário de funcionamento.',
+  TOO_CLOSE_TO_CLOSING:
+    'Está muito perto do fechamento para retirar hoje. Tente amanhã.',
+  BUNCH_SIZE_REQUIRED: 'Flores de corte só são reservadas em maços completos.',
   DISCOUNTED_PRICE_NOT_POSITIVE: 'O preço da oferta deve ser maior que zero.',
   DISCOUNTED_PRICE_ABOVE_ORIGINAL:
     'O preço da oferta não pode passar do preço original do produto.',
@@ -49,6 +60,11 @@ const MESSAGES_BY_SUB_ERROR_CODE: Record<string, string> = {
 export function describeError(error: unknown): string {
   if (error instanceof AppError) return MESSAGES_BY_CODE[error.code]
   return MESSAGES_BY_CODE.UNKNOWN
+}
+
+/** Whether a sub-error code has pt-BR copy (otherwise only the backend's English message exists). */
+export function hasSubErrorMessage(code: string): boolean {
+  return code in MESSAGES_BY_SUB_ERROR_CODE
 }
 
 export function describeSubError(subError: ApiSubError): string {

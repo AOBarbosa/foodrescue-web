@@ -9,12 +9,17 @@ import type {
 
 import { apiClient, unwrap } from './client'
 
+/*
+ * The establishment is the framework's offerer: routes under `/offerers`
+ * (OffererController). Register, login and the public listing need no token.
+ */
+
 export async function registerEstablishment(
   request: RegisterEstablishmentRequest
 ): Promise<EstablishmentAuthResponse> {
   return unwrap(
     await apiClient.post<ApiResponse<EstablishmentAuthResponse>>(
-      '/establishments',
+      '/offerers',
       request
     )
   )
@@ -25,7 +30,7 @@ export async function loginEstablishment(
 ): Promise<EstablishmentAuthResponse> {
   return unwrap(
     await apiClient.post<ApiResponse<EstablishmentAuthResponse>>(
-      '/establishments/login',
+      '/offerers/login',
       request
     )
   )
@@ -33,13 +38,13 @@ export async function loginEstablishment(
 
 export async function listEstablishments(): Promise<EstablishmentDTO[]> {
   return unwrap(
-    await apiClient.get<ApiResponse<EstablishmentDTO[]>>('/establishments')
+    await apiClient.get<ApiResponse<EstablishmentDTO[]>>('/offerers')
   )
 }
 
 export async function getEstablishment(id: number): Promise<EstablishmentDTO> {
   return unwrap(
-    await apiClient.get<ApiResponse<EstablishmentDTO>>(`/establishments/${id}`)
+    await apiClient.get<ApiResponse<EstablishmentDTO>>(`/offerers/${id}`)
   )
 }
 
@@ -49,7 +54,7 @@ export async function updateEstablishment(
 ): Promise<EstablishmentDTO> {
   return unwrap(
     await apiClient.put<ApiResponse<EstablishmentDTO>>(
-      `/establishments/${id}`,
+      `/offerers/${id}`,
       request
     )
   )
@@ -57,5 +62,5 @@ export async function updateEstablishment(
 
 /** Soft delete; the backend answers `204 No Content`. */
 export async function deleteEstablishment(id: number): Promise<void> {
-  await apiClient.delete(`/establishments/${id}`)
+  await apiClient.delete(`/offerers/${id}`)
 }

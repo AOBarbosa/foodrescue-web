@@ -60,6 +60,8 @@ describe('EstablishmentProfile', () => {
       cnpj: establishment.cnpj,
       address: establishment.address,
       category: establishment.category,
+      openingTime: '07:00',
+      closingTime: '20:00',
       email: establishment.email,
     })
   })
