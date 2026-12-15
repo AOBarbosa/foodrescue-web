@@ -15,7 +15,7 @@ import type { LoginRequest } from '@/types/establishment'
 /** Starts a fresh consumer session: nothing cached for a previous account may leak into it. */
 function startConsumerSession(
   queryClient: QueryClient,
-  { consumer, token }: ConsumerAuthResponse
+  { beneficiary: consumer, token }: ConsumerAuthResponse
 ) {
   queryClient.clear()
   setSession(token, {

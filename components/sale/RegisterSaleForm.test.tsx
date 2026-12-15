@@ -42,7 +42,7 @@ describe('RegisterSaleForm', () => {
       await screen.findByText(/venda registrada: 3 unidades a r\$/i)
     ).toHaveTextContent('O estoque foi atualizado.')
     expect(api.registerSale).toHaveBeenCalledWith({
-      productId: product.id,
+      resourceId: product.id,
       quantity: 3,
     })
     // The stock changed on the backend, so the cached product must be refetched.
@@ -69,7 +69,7 @@ describe('RegisterSaleForm', () => {
 
     await waitFor(() =>
       expect(api.registerSale).toHaveBeenCalledWith({
-        productId: product.id,
+        resourceId: product.id,
         quantity: 2,
         unitPrice: 7.5,
         soldAt: '2026-09-24T09:15:00',

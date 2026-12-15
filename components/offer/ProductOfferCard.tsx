@@ -13,7 +13,7 @@ import {
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useProductOffers } from '@/hooks/useOffers'
 import { formatCurrency, formatDateTime } from '@/lib/format'
-import { canBeHighlighted, isExpired } from '@/lib/offer/describe'
+import { canBeHighlighted, isExpired, isOpen } from '@/lib/offer/describe'
 import type { OfferDTO } from '@/types/offer'
 import type { ProductDTO } from '@/types/product'
 
@@ -123,10 +123,9 @@ function OfferHistory({ offers }: { offers: OfferDTO[] }) {
 export function ProductOfferCard({ product }: { product: ProductDTO }) {
   const { data, isPending, error, refetch } = useProductOffers(product.id)
 
-  // Blocking means `status === 'ACTIVE'` for the backend, deadline aside: an
-  // expired offer still has to be closed before another one is published.
-  const active = data?.find((offer) => offer.status === 'ACTIVE')
-  const closed = data?.filter((offer) => offer.status === 'CLOSED') ?? []
+  // An open offer (available or sold out) blocks publishing another one.
+  const active = data?.find(isOpen)
+  const closed = data?.filter((offer) => !isOpen(offer)) ?? []
   const outOfStock = product.stockQuantity <= 0
 
   return (

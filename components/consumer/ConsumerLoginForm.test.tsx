@@ -23,7 +23,7 @@ beforeEach(() => {
 describe('ConsumerLoginForm', () => {
   it('logs in as a consumer and redirects to the requested path', async () => {
     vi.mocked(api.loginConsumer).mockResolvedValue({
-      consumer,
+      beneficiary: consumer,
       token: 'consumer-jwt',
     })
     const user = userEvent.setup()

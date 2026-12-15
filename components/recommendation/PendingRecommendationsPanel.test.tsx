@@ -21,8 +21,8 @@ describe('PendingRecommendationsPanel', () => {
       {
         ...discountRecommendation,
         id: 31,
-        productId: 11,
-        productName: 'Coxinha',
+        resourceId: 11,
+        resourceName: 'Coxinha',
         suggestedPercentage: 20,
         originalPrice: 5,
         currentPrice: 5,

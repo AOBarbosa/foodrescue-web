@@ -36,7 +36,7 @@ describe('getProductWasteRisk', () => {
     vi.mocked(apiClient.get).mockResolvedValue(envelope(wasteRisk))
 
     await expect(getProductWasteRisk(10)).resolves.toEqual(wasteRisk)
-    expect(apiClient.get).toHaveBeenCalledWith('/products/10/waste-risk')
+    expect(apiClient.get).toHaveBeenCalledWith('/resources/10/waste-risk')
   })
 
   it('returns null when the product was never forecast (404)', async () => {

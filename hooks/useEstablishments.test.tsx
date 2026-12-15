@@ -22,6 +22,8 @@ const registerRequest = {
   cnpj: establishment.cnpj,
   address: establishment.address,
   category: establishment.category,
+  openingTime: establishment.openingTime,
+  closingTime: establishment.closingTime,
   email: establishment.email,
   password: 'secret',
 }
@@ -44,7 +46,7 @@ describe('useEstablishments', () => {
 describe('useRegisterEstablishment', () => {
   it('starts a session with the token and profile returned by the API', async () => {
     vi.mocked(api.registerEstablishment).mockResolvedValue({
-      establishment,
+      offerer: establishment,
       token: 'jwt',
     })
 
@@ -90,7 +92,7 @@ describe('useRegisterEstablishment', () => {
 describe('useLoginEstablishment', () => {
   it('drops data cached for a previous account', async () => {
     vi.mocked(api.loginEstablishment).mockResolvedValue({
-      establishment,
+      offerer: establishment,
       token: 'jwt',
     })
 

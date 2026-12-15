@@ -7,8 +7,8 @@ import type { DiscountRecommendationDTO } from '@/types/discountRecommendation'
 import type { EstablishmentDTO } from '@/types/establishment'
 import type { WasteAndSavingsIndicatorsDTO } from '@/types/indicators'
 import type { OfferDTO } from '@/types/offer'
-import type { OfferOrderDTO } from '@/types/offerOrder'
 import type { ProductDTO } from '@/types/product'
+import type { ReservationDTO } from '@/types/reservation'
 import type { SaleDTO } from '@/types/sale'
 import type { WasteRiskDTO } from '@/types/wasteRisk'
 
@@ -18,6 +18,8 @@ export const establishment: EstablishmentDTO = {
   cnpj: '11222333000181',
   address: 'Rua das Flores, 123 - Natal/RN',
   category: 'BAKERY',
+  openingTime: '07:00:00',
+  closingTime: '20:00:00',
   email: 'contato@paoquente.com',
   password: null,
 }
@@ -25,6 +27,7 @@ export const establishment: EstablishmentDTO = {
 export const consumer: ConsumerDTO = {
   id: 50,
   name: 'Maria Silva',
+  document: '52998224725',
   email: 'maria@example.com',
   password: null,
 }
@@ -38,13 +41,16 @@ export const product: ProductDTO = {
   photoUrl: null,
   stockQuantity: 12,
   expirationDate: '2026-10-01',
-  establishmentId: 1,
+  offererId: 1,
   modificationDate: '2026-09-20T10:00:00',
+  allergens: ['GLUTEN'],
+  storageTemperature: 'AMBIENT',
+  surpriseBag: false,
 }
 
 export const sale: SaleDTO = {
   id: 100,
-  productId: product.id,
+  resourceId: product.id,
   quantity: 3,
   unitPrice: 9.9,
   totalPrice: 29.7,
@@ -63,7 +69,7 @@ export function apiError(
 
 export const demandForecast: DemandForecastDTO = {
   id: 7,
-  productId: 10,
+  resourceId: 10,
   predictedQuantity: 8,
   stockQuantity: 12,
   confidence: 'HIGH',
@@ -75,8 +81,8 @@ export const demandForecast: DemandForecastDTO = {
 }
 
 export const wasteRisk: WasteRiskDTO = {
-  productId: 10,
-  productName: 'Pão de queijo',
+  resourceId: 10,
+  resourceName: 'Pão de queijo',
   stockQuantity: 12,
   predictedQuantity: 3,
   expectedSurplus: 9,
@@ -89,8 +95,8 @@ export const wasteRisk: WasteRiskDTO = {
 
 export const discountRecommendation: DiscountRecommendationDTO = {
   id: 30,
-  productId: product.id,
-  productName: product.name,
+  resourceId: product.id,
+  resourceName: product.name,
   type: 'DISCOUNT',
   suggestedPercentage: 30,
   status: 'PENDING',
@@ -114,40 +120,43 @@ export function isoDateTimeIn(hours: number): string {
 
 export const offer: OfferDTO = {
   id: 55,
-  productId: product.id,
-  productName: product.name,
+  resourceId: product.id,
+  resourceName: product.name,
   originalPrice: 9.9,
   discountedPrice: 6.93,
   availableQuantity: 12,
   expiresAt: isoDateTimeIn(6),
-  status: 'ACTIVE',
+  status: 'AVAILABLE',
   priority: false,
   createdAt: '2026-09-26T15:00:00',
 }
 
 export const availableOffer: OfferDTO = {
   id: 700,
-  productId: product.id,
-  productName: product.name,
+  resourceId: product.id,
+  resourceName: product.name,
   originalPrice: 9.9,
   discountedPrice: 5.2,
   availableQuantity: 6,
   expiresAt: '2026-09-26T22:00:00',
-  status: 'ACTIVE',
+  status: 'AVAILABLE',
   priority: false,
   createdAt: '2026-09-26T14:00:00',
 }
 
-export const offerOrder: OfferOrderDTO = {
+export const reservation: ReservationDTO = {
   id: 900,
   offerId: availableOffer.id,
-  productId: availableOffer.productId,
-  productName: availableOffer.productName,
-  consumerId: consumer.id,
+  resourceId: availableOffer.resourceId,
+  resourceName: availableOffer.resourceName,
+  beneficiaryId: consumer.id,
   quantity: 2,
   unitPrice: 5.2,
   totalPrice: 10.4,
   status: 'RESERVED',
+  pickupCode: 'K7Q2XM',
+  pickupDeadline: '2026-09-26T17:00:00',
+  rescuedAt: null,
   createdAt: '2026-09-26T15:00:00',
 }
 

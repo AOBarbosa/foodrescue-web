@@ -16,13 +16,13 @@ import { describeError } from '@/lib/api/errorMessages'
 
 type DeleteEstablishmentDialogProps = {
   open: boolean
-  establishmentId: number
+  offererId: number
   onClose: () => void
 }
 
 export function DeleteEstablishmentDialog({
   open,
-  establishmentId,
+  offererId,
   onClose,
 }: DeleteEstablishmentDialogProps) {
   const router = useRouter()
@@ -38,7 +38,7 @@ export function DeleteEstablishmentDialog({
     // Awaited instead of a per-call onSuccess: clearing the session unmounts
     // this dialog, and per-call callbacks don't fire on unmounted components.
     try {
-      await deleteEstablishment.mutateAsync(establishmentId)
+      await deleteEstablishment.mutateAsync(offererId)
     } catch {
       return // shown through deleteEstablishment.error
     }

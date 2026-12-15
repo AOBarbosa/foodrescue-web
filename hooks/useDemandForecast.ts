@@ -8,25 +8,25 @@ import {
 
 export const demandForecastKeys = {
   all: ['demand-forecasts'] as const,
-  latest: (productId: number) =>
-    [...demandForecastKeys.all, 'latest', productId] as const,
+  latest: (resourceId: number) =>
+    [...demandForecastKeys.all, 'latest', resourceId] as const,
 }
 
 /** `data` is `null` while the product has never been forecast. */
-export function useLatestDemandForecast(productId: number) {
+export function useLatestDemandForecast(resourceId: number) {
   return useQuery({
-    queryKey: demandForecastKeys.latest(productId),
-    queryFn: () => getLatestDemandForecast(productId),
+    queryKey: demandForecastKeys.latest(resourceId),
+    queryFn: () => getLatestDemandForecast(resourceId),
   })
 }
 
 /** A new forecast is what the waste risk is assessed against. */
-export function usePredictDemand(productId: number) {
+export function usePredictDemand(resourceId: number) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: () => predictDemand(productId),
+    mutationFn: () => predictDemand(resourceId),
     onSuccess: (forecast) => {
-      queryClient.setQueryData(demandForecastKeys.latest(productId), forecast)
+      queryClient.setQueryData(demandForecastKeys.latest(resourceId), forecast)
       void queryClient.invalidateQueries({ queryKey: wasteRiskKeys.all })
     },
   })

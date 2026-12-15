@@ -16,7 +16,7 @@ import {
 
 vi.mock('@/lib/api/offers')
 
-const otherOffer = { ...offer, id: 56, productId: 99, productName: 'Bolo' }
+const otherOffer = { ...offer, id: 56, resourceId: 99, resourceName: 'Bolo' }
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -55,13 +55,13 @@ describe('useCreateOffer', () => {
       useCreateOffer()
     )
     queryClient.setQueryData(offerKeys.list(), [])
-    await act(() => result.current.mutateAsync({ productId: product.id }))
+    await act(() => result.current.mutateAsync({ resourceId: product.id }))
 
     expect(queryClient.getQueryData(offerKeys.detail(offer.id))).toEqual(offer)
     expect(queryClient.getQueryState(offerKeys.list())?.isInvalidated).toBe(
       true
     )
-    expect(api.createOffer).toHaveBeenCalledWith({ productId: product.id })
+    expect(api.createOffer).toHaveBeenCalledWith({ resourceId: product.id })
   })
 
   it('surfaces the 422 raised when the product already has an active offer', async () => {
@@ -70,14 +70,14 @@ describe('useCreateOffer', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'product 10 already has an active offer (id 55); close it before publishing another'
+        'resource 10 already has an open offer (id 55); close it before publishing another'
       )
     )
 
     const { result } = renderHookWithProviders(() => useCreateOffer())
     await act(async () => {
       await expect(
-        result.current.mutateAsync({ productId: product.id })
+        result.current.mutateAsync({ resourceId: product.id })
       ).rejects.toMatchObject({ status: 422, code: 'BUSINESS_RULE_VIOLATION' })
     })
   })
@@ -109,7 +109,7 @@ describe('useMarkOfferAsPriority', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'offer 55 is not active: current status is CLOSED'
+        'offer 55 is not open: current status is WITHDRAWN'
       )
     )
 
@@ -125,7 +125,7 @@ describe('useMarkOfferAsPriority', () => {
 
 describe('useCloseOffer', () => {
   it('caches the closed offer and refreshes the list', async () => {
-    const closed = { ...offer, status: 'CLOSED' as const }
+    const closed = { ...offer, status: 'WITHDRAWN' as const }
     vi.mocked(api.closeOffer).mockResolvedValue(closed)
 
     const { result, queryClient } = renderHookWithProviders(() =>

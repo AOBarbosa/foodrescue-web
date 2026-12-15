@@ -1,11 +1,23 @@
 /** Mirrors `OfferDTO` and `CreateOfferRequest` in foodrescue-api (UC08). */
 
-export type OfferStatus = 'ACTIVE' | 'CLOSED'
+/**
+ * The framework's offer lifecycle (`LifecycleStateMachine`): AVAILABLE and
+ * SOLD_OUT are open (a cancelled reservation reopens a sold-out offer);
+ * EXPIRED and WITHDRAWN are final.
+ */
+export const OFFER_STATUSES = [
+  'AVAILABLE',
+  'SOLD_OUT',
+  'EXPIRED',
+  'WITHDRAWN',
+] as const
+
+export type OfferStatus = (typeof OFFER_STATUSES)[number]
 
 export type OfferDTO = {
   id: number
-  productId: number
-  productName: string
+  resourceId: number
+  resourceName: string
   /** The product's list price, shown as the "from" price. */
   originalPrice: number
   /** What the consumer pays. */
@@ -27,7 +39,7 @@ export type OfferDTO = {
  * `RegisterSaleRequest` falls back to the current price in UC04.
  */
 export type CreateOfferRequest = {
-  productId: number
+  resourceId: number
   discountedPrice?: number
   availableQuantity?: number
   /** ISO local datetime */

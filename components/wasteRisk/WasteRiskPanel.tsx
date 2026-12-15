@@ -88,10 +88,10 @@ export function WasteRiskPanel() {
               <TableBody>
                 {risks?.map((risk) => (
                   <TableRow
-                    key={risk.productId}
+                    key={risk.resourceId}
                     hover
                     onClick={() =>
-                      router.push(`/dashboard/products/${risk.productId}`)
+                      router.push(`/dashboard/products/${risk.resourceId}`)
                     }
                     sx={[
                       { cursor: 'pointer', '&:last-child td': { border: 0 } },
@@ -105,7 +105,7 @@ export function WasteRiskPanel() {
                     <TableCell>
                       <Typography
                         component={Link}
-                        href={`/dashboard/products/${risk.productId}`}
+                        href={`/dashboard/products/${risk.resourceId}`}
                         onClick={(event) => event.stopPropagation()}
                         sx={{
                           fontWeight: 500,
@@ -113,7 +113,7 @@ export function WasteRiskPanel() {
                           textDecoration: 'none',
                         }}
                       >
-                        {risk.productName}
+                        {risk.resourceName}
                       </Typography>
                     </TableCell>
                     <TableCell align="right">{risk.stockQuantity}</TableCell>

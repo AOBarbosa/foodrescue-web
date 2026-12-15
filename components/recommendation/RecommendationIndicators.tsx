@@ -3,7 +3,8 @@ import { Chip, Stack, Typography } from '@mui/material'
 
 import { formatCurrency, formatPercent } from '@/lib/format'
 import {
-  isPriority,
+  hasNoDiscount,
+  noDiscountLabel,
   STATUS_COLORS,
   STATUS_LABELS,
 } from '@/lib/recommendation/describe'
@@ -40,7 +41,7 @@ export function PriceChange({
   recommendation: DiscountRecommendationDTO
 }) {
   if (
-    isPriority(recommendation) ||
+    hasNoDiscount(recommendation) ||
     recommendation.suggestedPercentage === null
   ) {
     return (
@@ -49,7 +50,11 @@ export function PriceChange({
         spacing={1}
         sx={{ alignItems: 'center', flexWrap: 'wrap' }}
       >
-        <Chip size="small" color="info" label="Prioridade" />
+        <Chip
+          size="small"
+          color="info"
+          label={noDiscountLabel(recommendation)}
+        />
         <Typography color="text.secondary">
           Preço mantido em {formatCurrency(recommendation.currentPrice)}
         </Typography>

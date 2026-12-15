@@ -3,26 +3,32 @@ import type { ChipProps } from '@mui/material'
 import type { OfferDTO, OfferStatus } from '@/types/offer'
 
 /**
- * What the UI shows for an offer. `EXPIRED` is not a backend status: an offer
- * past its deadline stays `ACTIVE` in the database until someone touches it
- * (the consumer side refuses to order it), so the panel has to tell the two
- * apart by itself.
+ * What the UI shows for an offer. The backend's ExpirationMonitor moves an
+ * open offer past its deadline to EXPIRED, but only on its next run, so the
+ * panel also treats an open offer past its deadline as expired.
  */
-export type OfferDisplayStatus = OfferStatus | 'EXPIRED'
+export type OfferDisplayStatus = OfferStatus
 
 export const OFFER_STATUS_LABELS: Record<OfferDisplayStatus, string> = {
-  ACTIVE: 'Ativa',
+  AVAILABLE: 'Ativa',
+  SOLD_OUT: 'Esgotada',
   EXPIRED: 'Prazo vencido',
-  CLOSED: 'Encerrada',
+  WITHDRAWN: 'Encerrada',
 }
 
 export const OFFER_STATUS_COLORS: Record<
   OfferDisplayStatus,
   ChipProps['color']
 > = {
-  ACTIVE: 'success',
+  AVAILABLE: 'success',
+  SOLD_OUT: 'info',
   EXPIRED: 'warning',
-  CLOSED: 'default',
+  WITHDRAWN: 'default',
+}
+
+/** Still running (available or sold out): it blocks publishing another one and can be closed. */
+export function isOpen(offer: OfferDTO): boolean {
+  return offer.status === 'AVAILABLE' || offer.status === 'SOLD_OUT'
 }
 
 export function isExpired(offer: OfferDTO, now: Date = new Date()): boolean {
@@ -33,8 +39,8 @@ export function getOfferDisplayStatus(
   offer: OfferDTO,
   now: Date = new Date()
 ): OfferDisplayStatus {
-  if (offer.status === 'CLOSED') return 'CLOSED'
-  return isExpired(offer, now) ? 'EXPIRED' : 'ACTIVE'
+  if (isOpen(offer) && isExpired(offer, now)) return 'EXPIRED'
+  return offer.status
 }
 
 /**
@@ -43,7 +49,7 @@ export function getOfferDisplayStatus(
  */
 export function isOrderable(offer: OfferDTO, now: Date = new Date()): boolean {
   return (
-    offer.status === 'ACTIVE' &&
+    offer.status === 'AVAILABLE' &&
     offer.availableQuantity > 0 &&
     !isExpired(offer, now)
   )
@@ -80,7 +86,9 @@ export function discountPercentage(offer: OfferDTO): number {
  * wording changes, so callers need a fallback.
  */
 export function parseActiveOfferExists(message: string): number | null {
-  const match = /already has an active offer \(id (\d+)\)/.exec(message)
+  const match = /already has an (?:active|open) offer \(id (\d+)\)/.exec(
+    message
+  )
   return match ? Number(match[1]) : null
 }
 
@@ -97,12 +105,14 @@ export function parseQuantityAboveStock(
   message: string
 ): { quantity: number; stock: number } | null {
   const match =
-    /availableQuantity (\d+) exceeds the product stock of (\d+)/.exec(message)
+    /availableQuantity (\d+) exceeds the (?:product|resource) stock of (\d+)/.exec(
+      message
+    )
   if (!match) return null
   return { quantity: Number(match[1]), stock: Number(match[2]) }
 }
 
 /** True for the 422 raised when the offer being closed is no longer active. */
 export function isNotActive(message: string): boolean {
-  return /is not active: current status is/.test(message)
+  return /is not (?:active|open): current status is/.test(message)
 }

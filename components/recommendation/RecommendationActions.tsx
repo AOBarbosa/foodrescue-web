@@ -19,7 +19,7 @@ import { useRespondToRecommendation } from '@/hooks/useDiscountRecommendations'
 import { AppError } from '@/lib/api/errors'
 import { formatCurrency } from '@/lib/format'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
-import { isNotPending, isPriority } from '@/lib/recommendation/describe'
+import { hasNoDiscount, isNotPending } from '@/lib/recommendation/describe'
 import {
   ADJUST_FORM_FIELDS,
   type AdjustRecommendationFormValues,
@@ -56,8 +56,8 @@ export function RecommendationActions({
       },
     })
   const typed = watch('adjustedPercentage')
-  // UC10: a priority recommendation has no percentage to adjust.
-  const priority = isPriority(recommendation)
+  // UC10: priority and donation have no percentage to adjust.
+  const priority = hasNoDiscount(recommendation)
 
   async function send(request: RespondToRecommendationRequest) {
     setFormError(null)

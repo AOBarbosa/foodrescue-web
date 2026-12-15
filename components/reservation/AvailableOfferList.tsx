@@ -7,16 +7,16 @@ import { Alert, Box, Button, Stack } from '@mui/material'
 
 import { EmptyState } from '@/components/ui/EmptyState'
 import { QueryStateView } from '@/components/ui/QueryStateView'
-import { useAvailableOffers } from '@/hooks/useOfferOrders'
+import { useAvailableOffers } from '@/hooks/useReservations'
 import { CONSUMER_ORDERS_PATH } from '@/lib/auth/constants'
 import { formatCurrency } from '@/lib/format'
-import type { OfferOrderDTO } from '@/types/offerOrder'
+import type { ReservationDTO } from '@/types/reservation'
 
 import { AvailableOfferCard } from './AvailableOfferCard'
 
 export function AvailableOfferList() {
   const { data: offers, isPending, error, refetch } = useAvailableOffers()
-  const [lastOrder, setLastOrder] = useState<OfferOrderDTO | null>(null)
+  const [lastOrder, setLastOrder] = useState<ReservationDTO | null>(null)
 
   return (
     <Stack spacing={3}>
@@ -37,7 +37,7 @@ export function AvailableOfferList() {
         >
           Pedido #{lastOrder.id} reservado: {lastOrder.quantity}{' '}
           {lastOrder.quantity === 1 ? 'unidade' : 'unidades'} de{' '}
-          <strong>{lastOrder.productName}</strong> por{' '}
+          <strong>{lastOrder.resourceName}</strong> por{' '}
           {formatCurrency(lastOrder.totalPrice)}.
         </Alert>
       )}

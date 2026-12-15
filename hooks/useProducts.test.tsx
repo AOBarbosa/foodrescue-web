@@ -59,6 +59,9 @@ describe('useCreateProduct', () => {
         name: product.name,
         category: product.category,
         originalPrice: 9.9,
+        allergens: [],
+        storageTemperature: 'AMBIENT',
+        surpriseBag: false,
       })
     )
 
@@ -72,10 +75,10 @@ describe('useCreateProduct', () => {
 })
 
 describe('useUpdateInventory', () => {
-  it('keeps the product cached with the saved values, including the past-date flag', async () => {
+  it('merges the saved resource fields into the cached food item, including the past-date flag', async () => {
     const saved = { ...product, stockQuantity: 0, expirationDate: '2020-01-01' }
     vi.mocked(api.updateInventory).mockResolvedValue({
-      product: saved,
+      resource: saved,
       expirationDateInPast: true,
     })
 
@@ -83,6 +86,7 @@ describe('useUpdateInventory', () => {
       useUpdateInventory(product.id)
     )
     queryClient.setQueryData(wasteRiskKeys.product(product.id), null)
+    queryClient.setQueryData(productKeys.detail(product.id), product)
     const response = await act(() =>
       result.current.mutateAsync({
         stockQuantity: 0,

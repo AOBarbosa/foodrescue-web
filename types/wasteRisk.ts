@@ -1,7 +1,7 @@
 /** Mirrors `WasteRiskDTO` (UC06). */
 export type WasteRiskDTO = {
-  productId: number
-  productName: string
+  resourceId: number
+  resourceName: string
   /** Current stock (read now, not at the forecast's calculation). */
   stockQuantity: number
   /** Units the latest forecast expects to be sold until closing time. */

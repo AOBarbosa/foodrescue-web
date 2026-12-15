@@ -18,22 +18,22 @@ import { apiClient, unwrap } from './client'
  * `422 BUSINESS_RULE_VIOLATION`.
  */
 export async function recommendDiscount(
-  productId: number
+  resourceId: number
 ): Promise<DiscountRecommendationDTO> {
   return unwrap(
     await apiClient.post<ApiResponse<DiscountRecommendationDTO>>(
-      `/products/${productId}/discount-recommendations`
+      `/resources/${resourceId}/discount-recommendations`
     )
   )
 }
 
 /** Every recommendation ever made for a product, newest first. */
 export async function listProductRecommendations(
-  productId: number
+  resourceId: number
 ): Promise<DiscountRecommendationDTO[]> {
   return unwrap(
     await apiClient.get<ApiResponse<DiscountRecommendationDTO[]>>(
-      `/products/${productId}/discount-recommendations`
+      `/resources/${resourceId}/discount-recommendations`
     )
   )
 }
@@ -43,11 +43,11 @@ export async function listProductRecommendations(
  * one and the follow-ups generated while it stayed at risk.
  */
 export async function listRecommendationChain(
-  productId: number
+  resourceId: number
 ): Promise<DiscountRecommendationDTO[]> {
   return unwrap(
     await apiClient.get<ApiResponse<DiscountRecommendationDTO[]>>(
-      `/products/${productId}/recommendation-chain`
+      `/resources/${resourceId}/recommendation-chain`
     )
   )
 }

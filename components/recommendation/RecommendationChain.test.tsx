@@ -51,7 +51,7 @@ describe('RecommendationChainCard', () => {
       priority,
     ])
 
-    renderWithProviders(<RecommendationChainCard productId={product.id} />)
+    renderWithProviders(<RecommendationChainCard resourceId={product.id} />)
 
     const items = await screen.findAllByRole('listitem')
     expect(items).toHaveLength(3)
@@ -66,7 +66,7 @@ describe('RecommendationChainCard', () => {
   it('says so when nothing was recommended today', async () => {
     vi.mocked(api.listRecommendationChain).mockResolvedValue([])
 
-    renderWithProviders(<RecommendationChainCard productId={product.id} />)
+    renderWithProviders(<RecommendationChainCard resourceId={product.id} />)
 
     expect(
       await screen.findByText(/nenhuma recomendação foi feita/i)
@@ -83,7 +83,7 @@ describe('priority recommendation (UC10)', () => {
     })
     const user = userEvent.setup()
 
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     expect(
       await screen.findByText('Destacar a oferta para os clientes')

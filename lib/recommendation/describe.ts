@@ -28,6 +28,33 @@ export function isPriority(
   return recommendation.type === 'SURPLUS_DESTINATION'
 }
 
+/** A recommendation to donate what is left; accepting it takes the stock off sale. */
+export function isDonation(
+  recommendation: Pick<DiscountRecommendationDTO, 'type'>
+): boolean {
+  return recommendation.type === 'DONATION'
+}
+
+/** Priority and donation carry no percentage: answering them never changes the price. */
+export function hasNoDiscount(
+  recommendation: Pick<
+    DiscountRecommendationDTO,
+    'type' | 'suggestedPercentage'
+  >
+): boolean {
+  return (
+    recommendation.type !== 'DISCOUNT' ||
+    recommendation.suggestedPercentage === null
+  )
+}
+
+/** Short label for a recommendation without a percentage. */
+export function noDiscountLabel(
+  recommendation: Pick<DiscountRecommendationDTO, 'type'>
+): string {
+  return isDonation(recommendation) ? 'Doação' : 'Prioridade'
+}
+
 /** UC10: generated after an earlier recommendation of the same product. */
 export function isFollowUp(
   recommendation: Pick<DiscountRecommendationDTO, 'previousRecommendationId'>
@@ -40,6 +67,7 @@ export function recommendationTitle(
   recommendation: DiscountRecommendationDTO
 ): string {
   if (isPriority(recommendation)) return 'Destacar a oferta para os clientes'
+  if (isDonation(recommendation)) return 'Doar o excedente'
   return isFollowUp(recommendation) ? 'Desconto adicional' : 'Desconto sugerido'
 }
 

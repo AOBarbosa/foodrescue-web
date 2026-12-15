@@ -14,24 +14,24 @@ import type { RespondToRecommendationRequest } from '@/types/discountRecommendat
 export const discountRecommendationKeys = {
   all: ['discount-recommendations'] as const,
   pending: () => [...discountRecommendationKeys.all, 'pending'] as const,
-  product: (productId: number) =>
-    [...discountRecommendationKeys.all, 'product', productId] as const,
-  chain: (productId: number) =>
-    [...discountRecommendationKeys.all, 'chain', productId] as const,
+  product: (resourceId: number) =>
+    [...discountRecommendationKeys.all, 'product', resourceId] as const,
+  chain: (resourceId: number) =>
+    [...discountRecommendationKeys.all, 'chain', resourceId] as const,
 }
 
 /** UC10: today's chain of recommendations for a product, oldest first. */
-export function useRecommendationChain(productId: number) {
+export function useRecommendationChain(resourceId: number) {
   return useQuery({
-    queryKey: discountRecommendationKeys.chain(productId),
-    queryFn: () => listRecommendationChain(productId),
+    queryKey: discountRecommendationKeys.chain(resourceId),
+    queryFn: () => listRecommendationChain(resourceId),
   })
 }
 
-export function useProductRecommendations(productId: number) {
+export function useProductRecommendations(resourceId: number) {
   return useQuery({
-    queryKey: discountRecommendationKeys.product(productId),
-    queryFn: () => listProductRecommendations(productId),
+    queryKey: discountRecommendationKeys.product(resourceId),
+    queryFn: () => listProductRecommendations(resourceId),
   })
 }
 
@@ -43,10 +43,10 @@ export function usePendingRecommendations() {
 }
 
 /** The new recommendation shows up both on the product and on the panel. */
-export function useRecommendDiscount(productId: number) {
+export function useRecommendDiscount(resourceId: number) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: () => recommendDiscount(productId),
+    mutationFn: () => recommendDiscount(resourceId),
     onSuccess: () => {
       void queryClient.invalidateQueries({
         queryKey: discountRecommendationKeys.all,
@@ -78,7 +78,7 @@ export function useRespondToRecommendation() {
         queryKey: discountRecommendationKeys.all,
       })
       void queryClient.invalidateQueries({
-        queryKey: productKeys.detail(recommendation.productId),
+        queryKey: productKeys.detail(recommendation.resourceId),
       })
       void queryClient.invalidateQueries({ queryKey: productKeys.list() })
       void queryClient.invalidateQueries({ queryKey: offerKeys.list() })

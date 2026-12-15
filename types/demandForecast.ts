@@ -5,7 +5,7 @@ export type ForecastConfidence = (typeof FORECAST_CONFIDENCES)[number]
 /** Mirrors `DemandForecastResponse` (UC05). */
 export type DemandForecastDTO = {
   id: number
-  productId: number
+  resourceId: number
   /** Units expected to be sold from the calculation until closing time. */
   predictedQuantity: number
   /** Stock at the moment of the calculation (not necessarily the current one). */

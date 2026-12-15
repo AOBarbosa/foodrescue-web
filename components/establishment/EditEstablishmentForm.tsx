@@ -6,6 +6,7 @@ import { Alert, Button, Card, CardContent, Stack } from '@mui/material'
 import { useForm } from 'react-hook-form'
 
 import { useUpdateEstablishment } from '@/hooks/useEstablishments'
+import { formatClockTime } from '@/lib/format'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
 import { formatCnpj } from '@/lib/validation/cnpj'
 import {
@@ -38,6 +39,8 @@ export function EditEstablishmentForm({
       cnpj: formatCnpj(establishment.cnpj),
       address: establishment.address,
       category: establishment.category,
+      openingTime: formatClockTime(establishment.openingTime),
+      closingTime: formatClockTime(establishment.closingTime),
       email: establishment.email,
       password: '',
     },

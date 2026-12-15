@@ -1,13 +1,17 @@
 import { z } from 'zod'
 
-import type {
-  CreateProductRequest,
-  UpdateInventoryRequest,
+import {
+  ALLERGENS,
+  type CreateProductRequest,
+  STORAGE_TEMPERATURES,
+  type StorageTemperature,
+  type UpdateInventoryRequest,
 } from '@/types/product'
 
 /*
- * Client-side mirror of RegisterProductDTO: name and category required
- * (category is free text), originalPrice required and > 0, photoUrl optional.
+ * Client-side mirror of RegisterFoodItemDTO: name and category required
+ * (category is free text), originalPrice required and > 0, photoUrl optional,
+ * storageTemperature required, allergens and surpriseBag optional.
  */
 
 /** Accepts `9,90`, `9.90`, `1.234,50`; `null` when it isn't a number. */
@@ -41,6 +45,14 @@ export const createProductSchema = z.object({
     z.literal(''),
     z.url({ error: 'Informe um endereço (URL) válido.' }),
   ]),
+  storageTemperature: z
+    .string()
+    .refine(
+      (value) => (STORAGE_TEMPERATURES as readonly string[]).includes(value),
+      { message: 'Informe como o produto é armazenado.' }
+    ),
+  allergens: z.array(z.enum(ALLERGENS)),
+  surpriseBag: z.boolean(),
 })
 
 export type ProductFormValues = z.infer<typeof createProductSchema>
@@ -50,6 +62,9 @@ export const PRODUCT_FORM_FIELDS = [
   'category',
   'originalPrice',
   'photoUrl',
+  'storageTemperature',
+  'allergens',
+  'surpriseBag',
 ] as const satisfies readonly (keyof ProductFormValues)[]
 
 export function toCreateProductRequest(
@@ -60,6 +75,9 @@ export function toCreateProductRequest(
     category: values.category,
     originalPrice: parsePrice(values.originalPrice)!,
     ...(values.photoUrl ? { photoUrl: values.photoUrl } : {}),
+    storageTemperature: values.storageTemperature as StorageTemperature,
+    allergens: values.allergens,
+    surpriseBag: values.surpriseBag,
   }
 }
 

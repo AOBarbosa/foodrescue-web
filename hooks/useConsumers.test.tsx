@@ -12,6 +12,7 @@ vi.mock('@/lib/api/consumers')
 
 const registerRequest = {
   name: consumer.name,
+  document: consumer.document,
   email: consumer.email,
   password: 'secret',
 }
@@ -23,7 +24,7 @@ beforeEach(() => {
 describe('useRegisterConsumer', () => {
   it('starts a CONSUMER session with the token and profile returned by the API', async () => {
     vi.mocked(api.registerConsumer).mockResolvedValue({
-      consumer,
+      beneficiary: consumer,
       token: 'consumer-jwt',
     })
 
@@ -64,14 +65,14 @@ describe('useRegisterConsumer', () => {
 describe('useLoginConsumer', () => {
   it('drops data cached for a previous account and sets a CONSUMER session', async () => {
     vi.mocked(api.loginConsumer).mockResolvedValue({
-      consumer,
+      beneficiary: consumer,
       token: 'consumer-jwt',
     })
 
     const { result, queryClient } = renderHookWithProviders(() =>
       useLoginConsumer()
     )
-    queryClient.setQueryData(['offer-orders', 'list'], [{ id: 1 }])
+    queryClient.setQueryData(['reservations', 'list'], [{ id: 1 }])
     await act(() =>
       result.current.mutateAsync({
         email: consumer.email,
@@ -79,7 +80,7 @@ describe('useLoginConsumer', () => {
       })
     )
 
-    expect(queryClient.getQueryData(['offer-orders', 'list'])).toBeUndefined()
+    expect(queryClient.getQueryData(['reservations', 'list'])).toBeUndefined()
     expect(getToken()).toBe('consumer-jwt')
     expect(getSession()).toEqual({
       role: 'CONSUMER',

@@ -135,9 +135,9 @@ function ForecastDetails({ forecast }: { forecast: DemandForecastDTO }) {
 }
 
 /** UC05: latest demand forecast of a product, and recalculating it on demand. */
-export function DemandForecastCard({ productId }: { productId: number }) {
-  const latest = useLatestDemandForecast(productId)
-  const predict = usePredictDemand(productId)
+export function DemandForecastCard({ resourceId }: { resourceId: number }) {
+  const latest = useLatestDemandForecast(resourceId)
+  const predict = usePredictDemand(resourceId)
   const forecast = latest.data
 
   return (

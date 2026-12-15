@@ -7,7 +7,7 @@ import { useRecommendationChain } from '@/hooks/useDiscountRecommendations'
 import { formatCurrency, formatDateTime, formatPercent } from '@/lib/format'
 import {
   changedThePrice,
-  isPriority,
+  hasNoDiscount,
   recommendationTitle,
 } from '@/lib/recommendation/describe'
 import type { DiscountRecommendationDTO } from '@/types/discountRecommendation'
@@ -15,7 +15,7 @@ import type { DiscountRecommendationDTO } from '@/types/discountRecommendation'
 import { RecommendationStatusChip } from './RecommendationIndicators'
 
 function outcome(recommendation: DiscountRecommendationDTO): string {
-  if (isPriority(recommendation)) return 'sem alteração de preço'
+  if (hasNoDiscount(recommendation)) return 'sem alteração de preço'
   const percentage =
     recommendation.suggestedPercentage === null
       ? ''
@@ -29,8 +29,12 @@ function outcome(recommendation: DiscountRecommendationDTO): string {
  * UC10: the chain of recommendations made for a product today — the initial
  * one and each follow-up generated while it stayed at risk, oldest first.
  */
-export function RecommendationChainCard({ productId }: { productId: number }) {
-  const { data, isPending, error, refetch } = useRecommendationChain(productId)
+export function RecommendationChainCard({
+  resourceId,
+}: {
+  resourceId: number
+}) {
+  const { data, isPending, error, refetch } = useRecommendationChain(resourceId)
 
   return (
     <Card>

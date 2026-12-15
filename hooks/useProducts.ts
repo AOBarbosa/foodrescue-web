@@ -10,6 +10,7 @@ import {
 } from '@/lib/api/products'
 import type {
   CreateProductRequest,
+  ProductDTO,
   UpdateInventoryRequest,
 } from '@/types/product'
 
@@ -50,8 +51,16 @@ export function useUpdateInventory(id: number) {
   return useMutation({
     mutationFn: (request: UpdateInventoryRequest) =>
       updateInventory(id, request),
-    onSuccess: ({ product }) => {
-      queryClient.setQueryData(productKeys.detail(product.id), product)
+    onSuccess: ({ resource }) => {
+      // The inventory endpoint returns only the framework's resource fields:
+      // merge them into the cached food item instead of replacing it.
+      queryClient.setQueryData<ProductDTO>(
+        productKeys.detail(resource.id),
+        (current) => (current ? { ...current, ...resource } : current)
+      )
+      void queryClient.invalidateQueries({
+        queryKey: productKeys.detail(resource.id),
+      })
       void queryClient.invalidateQueries({ queryKey: productKeys.list() })
       void queryClient.invalidateQueries({ queryKey: wasteRiskKeys.all })
       void queryClient.invalidateQueries({ queryKey: offerKeys.list() })

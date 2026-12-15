@@ -20,7 +20,7 @@ import { InventoryUpdateForm } from './InventoryUpdateForm'
 import { ProductSummaryCard } from './ProductSummaryCard'
 
 type ProductDetailsProps = {
-  productId: number
+  resourceId: number
   /** Just came from the create form. */
   created?: boolean
 }
@@ -32,10 +32,10 @@ const backButton = (
 )
 
 export function ProductDetails({
-  productId,
+  resourceId,
   created = false,
 }: ProductDetailsProps) {
-  const { data: product, isPending, error, refetch } = useProduct(productId)
+  const { data: product, isPending, error, refetch } = useProduct(resourceId)
 
   // Another establishment's product is also a 404, on purpose (backend).
   if (error instanceof AppError && error.status === 404) {
@@ -77,19 +77,19 @@ export function ProductDetails({
               <RegisterSaleForm product={product} />
             </Box>
             <Box sx={{ gridColumn: '1 / -1' }}>
-              <SaleHistory productId={product.id} />
+              <SaleHistory resourceId={product.id} />
             </Box>
             <Box sx={{ gridColumn: '1 / -1' }}>
-              <DemandForecastCard productId={product.id} />
+              <DemandForecastCard resourceId={product.id} />
             </Box>
             <Box sx={{ gridColumn: '1 / -1' }}>
-              <WasteRiskCard productId={product.id} />
+              <WasteRiskCard resourceId={product.id} />
             </Box>
             <Box sx={{ gridColumn: '1 / -1' }}>
-              <DiscountRecommendationCard productId={product.id} />
+              <DiscountRecommendationCard resourceId={product.id} />
             </Box>
             <Box sx={{ gridColumn: '1 / -1' }}>
-              <RecommendationChainCard productId={product.id} />
+              <RecommendationChainCard resourceId={product.id} />
             </Box>
             <Box sx={{ gridColumn: '1 / -1' }}>
               <ProductOfferCard product={product} />

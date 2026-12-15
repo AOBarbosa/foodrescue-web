@@ -18,25 +18,25 @@ import {
 } from '@mui/material'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 
-import { useReserveOffer } from '@/hooks/useOfferOrders'
+import { useReserveOffer } from '@/hooks/useReservations'
 import { formatCurrency, formatDateTime, formatPercent } from '@/lib/format'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
 import {
   describeReserveOfferError,
   offerDiscountPercent,
-} from '@/lib/offerOrder/describe'
+} from '@/lib/reservation/describe'
 import {
   RESERVE_OFFER_FORM_FIELDS,
   type ReserveOfferFormValues,
   reserveOfferSchema,
   toReserveOfferRequest,
-} from '@/schemas/offerOrder'
+} from '@/schemas/reservation'
 import type { OfferDTO } from '@/types/offer'
-import type { OfferOrderDTO } from '@/types/offerOrder'
+import type { ReservationDTO } from '@/types/reservation'
 
 type AvailableOfferCardProps = {
   offer: OfferDTO
-  onReserved?: (order: OfferOrderDTO) => void
+  onReserved?: (order: ReservationDTO) => void
 }
 
 const DEFAULT_VALUES: ReserveOfferFormValues = { quantity: '1' }
@@ -54,7 +54,9 @@ export function AvailableOfferCard({
 }: AvailableOfferCardProps) {
   const reserveOffer = useReserveOffer()
   const [formError, setFormError] = useState<string | null>(null)
-  const [reservedOrder, setReservedOrder] = useState<OfferOrderDTO | null>(null)
+  const [reservedOrder, setReservedOrder] = useState<ReservationDTO | null>(
+    null
+  )
 
   const resolver = useMemo(
     () => zodResolver(reserveOfferSchema(offer.availableQuantity)),
@@ -137,7 +139,7 @@ export function AvailableOfferCard({
             }}
           >
             <Typography variant="h6" component="h2">
-              {offer.productName}
+              {offer.resourceName}
             </Typography>
             <Stack direction="row" spacing={1}>
               {offer.priority && (
@@ -250,6 +252,16 @@ export function AvailableOfferCard({
                 Reserva confirmada: {reservedOrder.quantity}{' '}
                 {reservedOrder.quantity === 1 ? 'unidade' : 'unidades'} por{' '}
                 {formatCurrency(reservedOrder.totalPrice)}.
+                {reservedOrder.pickupCode && (
+                  <>
+                    {' '}
+                    Código de retirada:{' '}
+                    <strong>{reservedOrder.pickupCode}</strong>
+                    {reservedOrder.pickupDeadline &&
+                      ` (retire até ${formatDateTime(reservedOrder.pickupDeadline)})`}
+                    .
+                  </>
+                )}
               </Alert>
             )}
           </Stack>

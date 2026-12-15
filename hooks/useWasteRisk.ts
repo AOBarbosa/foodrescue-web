@@ -10,8 +10,8 @@ export const wasteRiskKeys = {
   all: ['waste-risks'] as const,
   list: (atRiskOnly: boolean) =>
     [...wasteRiskKeys.all, 'list', { atRiskOnly }] as const,
-  product: (productId: number) =>
-    [...wasteRiskKeys.all, 'product', productId] as const,
+  product: (resourceId: number) =>
+    [...wasteRiskKeys.all, 'product', resourceId] as const,
 }
 
 export function useWasteRisks(atRiskOnly: boolean) {
@@ -22,9 +22,9 @@ export function useWasteRisks(atRiskOnly: boolean) {
 }
 
 /** `data` is `null` while the product has never been forecast. */
-export function useProductWasteRisk(productId: number) {
+export function useProductWasteRisk(resourceId: number) {
   return useQuery({
-    queryKey: wasteRiskKeys.product(productId),
-    queryFn: () => getProductWasteRisk(productId),
+    queryKey: wasteRiskKeys.product(resourceId),
+    queryFn: () => getProductWasteRisk(resourceId),
   })
 }

@@ -24,6 +24,7 @@ const NAV_ITEMS = [
   { href: '/dashboard/waste-risks', label: 'Risco de desperdício' },
   { href: '/dashboard/discount-recommendations', label: 'Preço dinâmico' },
   { href: '/dashboard/offers', label: 'Ofertas' },
+  { href: '/dashboard/reservations', label: 'Reservas' },
   { href: '/dashboard/indicators', label: 'Indicadores' },
   { href: '/dashboard/profile', label: 'Perfil' },
 ]

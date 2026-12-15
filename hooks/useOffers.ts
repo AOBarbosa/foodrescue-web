@@ -25,14 +25,14 @@ export function useOffers() {
  * narrows the establishment's list instead of fetching again — the product
  * page and the offers panel share one cache entry.
  */
-export function useProductOffers(productId: number) {
+export function useProductOffers(resourceId: number) {
   return useQuery({
     queryKey: offerKeys.list(),
     queryFn: listOffers,
     select: useCallback(
       (offers: OfferDTO[]) =>
-        offers.filter((offer) => offer.productId === productId),
-      [productId]
+        offers.filter((offer) => offer.resourceId === resourceId),
+      [resourceId]
     ),
   })
 }

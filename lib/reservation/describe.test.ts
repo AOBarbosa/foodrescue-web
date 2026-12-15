@@ -1,19 +1,57 @@
 import { describe, expect, it } from 'vitest'
 
 import { apiError } from '@/test/fixtures'
+import { RESERVATION_STATUSES } from '@/types/reservation'
 
 import {
+  describePickupError,
   describeReserveOfferError,
   isOfferExpired,
   isOfferNotActive,
   offerDiscountPercent,
-  ORDER_STATUS_LABELS,
   parseOnlyUnitsLeft,
+  RESERVATION_STATUS_LABELS,
 } from './describe'
 
-describe('ORDER_STATUS_LABELS', () => {
+describe('RESERVATION_STATUS_LABELS', () => {
   it('names every status the backend can return', () => {
-    expect(Object.keys(ORDER_STATUS_LABELS)).toEqual(['RESERVED', 'CANCELLED'])
+    expect(Object.keys(RESERVATION_STATUS_LABELS)).toEqual([
+      ...RESERVATION_STATUSES,
+    ])
+  })
+})
+
+describe('describePickupError', () => {
+  it('translates a wrong pickup code', () => {
+    expect(
+      describePickupError(
+        apiError(
+          422,
+          'BUSINESS_RULE_VIOLATION',
+          [],
+          'pickup code does not match'
+        )
+      )
+    ).toBe(
+      'Código de retirada incorreto. Confira com o cliente e tente novamente.'
+    )
+  })
+
+  it('translates a reservation that is no longer waiting', () => {
+    expect(
+      describePickupError(
+        apiError(
+          422,
+          'BUSINESS_RULE_VIOLATION',
+          [],
+          'reservation 900 is not waiting for pickup: current status is RESCUED'
+        )
+      )
+    ).toBe('Esta reserva não está mais aguardando retirada.')
+  })
+
+  it('leaves any other error to the generic handling', () => {
+    expect(describePickupError(apiError(500, 'INTERNAL_ERROR'))).toBeNull()
   })
 })
 
@@ -49,7 +87,9 @@ describe('isOfferExpired & isOfferNotActive', () => {
     expect(isOfferExpired('offer 700 has only 1 units left')).toBe(false)
 
     expect(
-      isOfferNotActive('offer 700 is not active: current status is CLOSED')
+      isOfferNotActive(
+        'offer 700 is not available: current status is WITHDRAWN'
+      )
     ).toBe(true)
     expect(isOfferNotActive('offer 700 has expired')).toBe(false)
   })
@@ -106,7 +146,7 @@ describe('describeReserveOfferError', () => {
         422,
         'BUSINESS_RULE_VIOLATION',
         undefined,
-        'offer 700 is not active: current status is CLOSED'
+        'offer 700 is not available: current status is WITHDRAWN'
       )
     )
     expect(result).toEqual({

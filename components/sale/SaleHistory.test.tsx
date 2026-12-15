@@ -39,13 +39,13 @@ describe('SaleHistory', () => {
       },
     ])
 
-    renderWithProviders(<SaleHistory productId={product.id} />)
+    renderWithProviders(<SaleHistory resourceId={product.id} />)
 
     expect(fromField()).toHaveValue('2026-08-26')
     expect(toField()).toHaveValue('2026-09-24')
     expect(await screen.findByText('23/09/2026, 10:30')).toBeInTheDocument()
     expect(api.listSales).toHaveBeenCalledWith({
-      productId: product.id,
+      resourceId: product.id,
       startDate: '2026-08-26T00:00:00',
       endDate: '2026-09-25T00:00:00',
     })
@@ -65,7 +65,7 @@ describe('SaleHistory', () => {
       }))
     )
 
-    renderWithProviders(<SaleHistory productId={product.id} />)
+    renderWithProviders(<SaleHistory resourceId={product.id} />)
 
     expect(await screen.findByText('01/09/2026, 10:00')).toBeInTheDocument()
     expect(screen.getAllByRole('row')).toHaveLength(11)
@@ -83,7 +83,7 @@ describe('SaleHistory', () => {
   it('queries again when the period changes', async () => {
     vi.mocked(api.listSales).mockResolvedValue([])
 
-    renderWithProviders(<SaleHistory productId={product.id} />)
+    renderWithProviders(<SaleHistory resourceId={product.id} />)
     await screen.findByText('Nenhuma venda neste período')
 
     setDate(fromField(), '2026-09-20')
@@ -91,7 +91,7 @@ describe('SaleHistory', () => {
 
     await waitFor(() =>
       expect(api.listSales).toHaveBeenLastCalledWith({
-        productId: product.id,
+        resourceId: product.id,
         startDate: '2026-09-20T00:00:00',
         endDate: '2026-09-23T00:00:00',
       })
@@ -101,7 +101,7 @@ describe('SaleHistory', () => {
   it('rejects an inverted period without querying it (mirrors the backend 422)', async () => {
     vi.mocked(api.listSales).mockResolvedValue([sale])
 
-    renderWithProviders(<SaleHistory productId={product.id} />)
+    renderWithProviders(<SaleHistory resourceId={product.id} />)
     await screen.findByText('23/09/2026, 10:30')
     const calls = vi.mocked(api.listSales).mock.calls.length
 
@@ -118,7 +118,7 @@ describe('SaleHistory', () => {
   it('shows an error with a retry when the query fails', async () => {
     vi.mocked(api.listSales).mockRejectedValue(apiError(500, 'INTERNAL_ERROR'))
 
-    renderWithProviders(<SaleHistory productId={product.id} />)
+    renderWithProviders(<SaleHistory resourceId={product.id} />)
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       /erro no servidor/i

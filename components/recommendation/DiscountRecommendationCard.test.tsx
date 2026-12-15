@@ -26,7 +26,7 @@ describe('DiscountRecommendationCard', () => {
       discountRecommendation,
     ])
 
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     expect(await screen.findByText('R$ 6,93')).toBeInTheDocument()
     expect(screen.getByText('R$ 9,90')).toBeInTheDocument()
@@ -49,7 +49,7 @@ describe('DiscountRecommendationCard', () => {
     })
     const user = userEvent.setup()
     const { queryClient } = renderWithProviders(
-      <DiscountRecommendationCard productId={product.id} />
+      <DiscountRecommendationCard resourceId={product.id} />
     )
     queryClient.setQueryData(productKeys.detail(product.id), product)
 
@@ -75,7 +75,7 @@ describe('DiscountRecommendationCard', () => {
       status: 'REFUSED',
     })
     const user = userEvent.setup()
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     await user.click(await screen.findByRole('button', { name: /^recusar$/i }))
 
@@ -97,7 +97,7 @@ describe('DiscountRecommendationCard', () => {
       suggestedPercentage: 50,
     })
     const user = userEvent.setup()
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     await user.click(await screen.findByRole('button', { name: /^ajustar$/i }))
     const field = screen.getByLabelText(/desconto/i)
@@ -123,7 +123,7 @@ describe('DiscountRecommendationCard', () => {
       discountRecommendation,
     ])
     const user = userEvent.setup()
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     await user.click(await screen.findByRole('button', { name: /^ajustar$/i }))
     const field = screen.getByLabelText(/desconto/i)
@@ -150,7 +150,7 @@ describe('DiscountRecommendationCard', () => {
       )
     )
     const user = userEvent.setup()
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     await user.click(
       await screen.findByRole('button', { name: /sugerir desconto/i })
@@ -172,7 +172,7 @@ describe('DiscountRecommendationCard', () => {
       )
     )
     const user = userEvent.setup()
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     await user.click(
       await screen.findByRole('button', { name: /sugerir desconto/i })
@@ -201,7 +201,7 @@ describe('DiscountRecommendationCard', () => {
       },
     ])
 
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     expect(
       await screen.findByText('Recomendações anteriores')
@@ -217,7 +217,7 @@ describe('DiscountRecommendationCard', () => {
   it('invites a suggestion when the product has no recommendation yet', async () => {
     vi.mocked(api.listProductRecommendations).mockResolvedValue([])
 
-    renderWithProviders(<DiscountRecommendationCard productId={product.id} />)
+    renderWithProviders(<DiscountRecommendationCard resourceId={product.id} />)
 
     expect(
       await screen.findByText(/nenhuma recomendação aguardando resposta/i)

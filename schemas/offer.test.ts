@@ -134,7 +134,7 @@ describe('createOfferSchema', () => {
 
 describe('toCreateOfferRequest', () => {
   it('sends only the product when nothing was informed', () => {
-    expect(toCreateOfferRequest(10, empty)).toEqual({ productId: 10 })
+    expect(toCreateOfferRequest(10, empty)).toEqual({ resourceId: 10 })
   })
 
   it('normalizes the price and the quantity, and adds the seconds the backend wants', () => {
@@ -145,7 +145,7 @@ describe('toCreateOfferRequest', () => {
         expiresAt: '2026-09-24T22:00',
       })
     ).toEqual({
-      productId: 10,
+      resourceId: 10,
       discountedPrice: 6.93,
       availableQuantity: 5,
       expiresAt: '2026-09-24T22:00:00',
@@ -155,6 +155,6 @@ describe('toCreateOfferRequest', () => {
   it('keeps a deadline that already carries the seconds', () => {
     expect(
       toCreateOfferRequest(10, { ...empty, expiresAt: '2026-09-24T22:00:30' })
-    ).toEqual({ productId: 10, expiresAt: '2026-09-24T22:00:30' })
+    ).toEqual({ resourceId: 10, expiresAt: '2026-09-24T22:00:30' })
   })
 })

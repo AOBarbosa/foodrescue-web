@@ -96,6 +96,39 @@ export function EstablishmentFormFields({
         )}
       />
       <Controller
+        name="openingTime"
+        control={control}
+        render={({ field, fieldState }) => (
+          <TextField
+            {...field}
+            type="time"
+            label="Abre às"
+            required
+            error={!!fieldState.error}
+            helperText={fieldState.error?.message}
+            slotProps={{ inputLabel: { shrink: true } }}
+          />
+        )}
+      />
+      <Controller
+        name="closingTime"
+        control={control}
+        render={({ field, fieldState }) => (
+          <TextField
+            {...field}
+            type="time"
+            label="Fecha às"
+            required
+            error={!!fieldState.error}
+            helperText={
+              fieldState.error?.message ??
+              'As retiradas e os descontos seguem este horário.'
+            }
+            slotProps={{ inputLabel: { shrink: true } }}
+          />
+        )}
+      />
+      <Controller
         name="email"
         control={control}
         render={({ field, fieldState }) => (

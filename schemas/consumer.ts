@@ -1,12 +1,14 @@
 import { z } from 'zod'
 
+import { onlyDigits } from '@/lib/validation/cnpj'
+import { isValidCpf } from '@/lib/validation/cpf'
 import type { RegisterConsumerRequest } from '@/types/consumer'
 
 /*
- * Client-side mirror of the backend rules on ConsumerDTO (bean validation:
- * @NotBlank name, @NotBlank @Email email, @NotBlank password). Email
- * uniqueness is validated by ConsumerBusinessValidator on the backend and
- * comes back as an `EMAIL_ALREADY_EXISTS` sub-error mapped onto the field.
+ * Client-side mirror of the backend rules on BeneficiaryDTO (bean validation:
+ * @NotBlank name, document, @Email email and password) and the CPF check in
+ * BeneficiaryBusinessValidator. E-mail and CPF uniqueness come back as
+ * `EMAIL_ALREADY_EXISTS` / `CPF_ALREADY_EXISTS` sub-errors mapped onto the fields.
  */
 
 const requiredText = (message: string) =>
@@ -18,6 +20,9 @@ const email = requiredText('Informe o e-mail.').pipe(
 
 export const registerConsumerSchema = z.object({
   name: requiredText('Informe seu nome.'),
+  document: requiredText('Informe seu CPF.').refine(isValidCpf, {
+    message: 'CPF inválido.',
+  }),
   email,
   password: z.string().min(1, 'Informe a senha.'),
 })
@@ -26,6 +31,7 @@ export type RegisterConsumerFormValues = z.infer<typeof registerConsumerSchema>
 
 export const CONSUMER_FORM_FIELDS = [
   'name',
+  'document',
   'email',
   'password',
 ] as const satisfies readonly (keyof RegisterConsumerFormValues)[]
@@ -33,5 +39,5 @@ export const CONSUMER_FORM_FIELDS = [
 export function toRegisterConsumerRequest(
   values: RegisterConsumerFormValues
 ): RegisterConsumerRequest {
-  return values
+  return { ...values, document: onlyDigits(values.document) }
 }

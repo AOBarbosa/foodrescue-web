@@ -84,7 +84,7 @@ export function EstablishmentProfile() {
           )}
           <DeleteEstablishmentDialog
             open={deleting}
-            establishmentId={establishment.id}
+            offererId={establishment.id}
             onClose={() => setDeleting(false)}
           />
         </Stack>

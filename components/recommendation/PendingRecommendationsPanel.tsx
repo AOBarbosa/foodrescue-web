@@ -65,10 +65,10 @@ export function PendingRecommendationsPanel() {
                     <Typography
                       variant="h6"
                       component={Link}
-                      href={`/dashboard/products/${recommendation.productId}`}
+                      href={`/dashboard/products/${recommendation.resourceId}`}
                       sx={{ color: 'inherit', textDecoration: 'none' }}
                     >
-                      {recommendation.productName}
+                      {recommendation.resourceName}
                     </Typography>
                     <PriceChange recommendation={recommendation} />
                   </Stack>

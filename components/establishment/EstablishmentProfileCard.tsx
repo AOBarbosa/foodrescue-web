@@ -1,6 +1,7 @@
 import { Box, Card, CardActions, CardContent, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 
+import { formatClockTime } from '@/lib/format'
 import { formatCnpj } from '@/lib/validation/cnpj'
 import type { EstablishmentDTO } from '@/types/establishment'
 
@@ -20,6 +21,10 @@ export function EstablishmentProfileCard({
     ['CNPJ', formatCnpj(establishment.cnpj)],
     ['Categoria', ESTABLISHMENT_CATEGORY_LABELS[establishment.category]],
     ['Endereço', establishment.address],
+    [
+      'Horário',
+      `${formatClockTime(establishment.openingTime)} às ${formatClockTime(establishment.closingTime)}`,
+    ],
     ['E-mail', establishment.email],
   ]
 

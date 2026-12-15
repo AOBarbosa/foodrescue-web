@@ -8,6 +8,7 @@ import {
 
 const valid: RegisterConsumerFormValues = {
   name: 'Maria Silva',
+  document: '529.982.247-25',
   email: 'maria@example.com',
   password: 'secret',
 }
@@ -24,15 +25,17 @@ describe('registerConsumerSchema', () => {
     expect(messages(valid)).toEqual({})
   })
 
-  it('requires name, email and password', () => {
+  it('requires name, CPF, email and password', () => {
     expect(
       messages({
         name: '   ',
+        document: '',
         email: '',
         password: '',
       })
     ).toEqual({
       name: 'Informe seu nome.',
+      document: 'Informe seu CPF.',
       email: 'Informe o e-mail.',
       password: 'Informe a senha.',
     })
@@ -43,10 +46,19 @@ describe('registerConsumerSchema', () => {
       email: 'E-mail inválido.',
     })
   })
+
+  it('rejects a CPF with a wrong check digit', () => {
+    expect(messages({ ...valid, document: '529.982.247-24' })).toEqual({
+      document: 'CPF inválido.',
+    })
+  })
 })
 
 describe('toRegisterConsumerRequest', () => {
-  it('returns the registration payload', () => {
-    expect(toRegisterConsumerRequest(valid)).toEqual(valid)
+  it('sends the CPF without the mask', () => {
+    expect(toRegisterConsumerRequest(valid)).toEqual({
+      ...valid,
+      document: '52998224725',
+    })
   })
 })

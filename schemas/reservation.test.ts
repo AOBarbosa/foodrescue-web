@@ -4,7 +4,7 @@ import {
   type ReserveOfferFormValues,
   reserveOfferSchema,
   toReserveOfferRequest,
-} from './offerOrder'
+} from './reservation'
 
 const AVAILABLE = 6
 const schema = reserveOfferSchema(AVAILABLE)
