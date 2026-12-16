@@ -62,6 +62,8 @@ export type InstanceMeta = {
 /** The instance's components: icon and everything that depends on its resource fields. */
 export type InstanceUi = {
   Icon: SvgIconComponent
+  /** Placeholder of a resource without a photo (list and summary). */
+  ResourceIcon: SvgIconComponent
   homeStepIcons: [SvgIconComponent, SvgIconComponent, SvgIconComponent]
   /** Form that registers a new resource and opens its page. */
   ResourceForm: ComponentType

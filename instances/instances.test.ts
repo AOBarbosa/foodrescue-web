@@ -44,6 +44,7 @@ describe.each(INSTANCE_IDS)('instance %s', (id) => {
 
   it('provides every component the shared screens need', () => {
     expect(ui.Icon).toBeDefined()
+    expect(ui.ResourceIcon).toBeDefined()
     expect(ui.ResourceForm).toBeTypeOf('function')
     expect(ui.ResourceStatusChip).toBeTypeOf('function')
     expect(ui.deadlineOf).toBeTypeOf('function')

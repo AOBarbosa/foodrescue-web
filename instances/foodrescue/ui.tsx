@@ -1,4 +1,5 @@
 import EventAvailableIcon from '@mui/icons-material/EventAvailable'
+import FastfoodOutlinedIcon from '@mui/icons-material/FastfoodOutlined'
 import Inventory2Icon from '@mui/icons-material/Inventory2'
 import SpaIcon from '@mui/icons-material/Spa'
 import StorefrontIcon from '@mui/icons-material/Storefront'
@@ -19,6 +20,7 @@ function FoodItemStatusChip({ resource }: { resource: ProductDTO }) {
 /** FoodRescue's components: a food item's deadline is its expiration date. */
 export const foodrescueUi: InstanceUi = {
   Icon: SpaIcon,
+  ResourceIcon: FastfoodOutlinedIcon,
   homeStepIcons: [StorefrontIcon, Inventory2Icon, EventAvailableIcon],
   ResourceForm: FoodItemForm,
   ResourceStatusChip: FoodItemStatusChip,

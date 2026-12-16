@@ -1,5 +1,6 @@
 import EventAvailableIcon from '@mui/icons-material/EventAvailable'
 import LocalFloristIcon from '@mui/icons-material/LocalFlorist'
+import LocalFloristOutlinedIcon from '@mui/icons-material/LocalFloristOutlined'
 import StorefrontIcon from '@mui/icons-material/Storefront'
 import YardIcon from '@mui/icons-material/Yard'
 
@@ -16,6 +17,7 @@ import { VaseLifeChip } from './VaseLifeChip'
 /** FloRescue's components: a flower's deadline is the end of its vase life. */
 export const florescueUi: InstanceUi = {
   Icon: LocalFloristIcon,
+  ResourceIcon: LocalFloristOutlinedIcon,
   homeStepIcons: [StorefrontIcon, YardIcon, EventAvailableIcon],
   ResourceForm: FlowerItemForm,
   ResourceStatusChip: VaseLifeChip,
