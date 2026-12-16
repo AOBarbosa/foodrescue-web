@@ -46,6 +46,8 @@ export function reserveOfferSchema(availableQuantity: number) {
           })
         }
       }),
+    /** Instance fields (`InstanceMeta.reservation`); blank ones are not sent. */
+    attributes: z.record(z.string(), z.string()).optional(),
   })
 }
 
@@ -61,9 +63,15 @@ export function toReserveOfferRequest(
   offerId: number,
   values: ReserveOfferFormValues
 ): ReserveOfferRequest {
+  const attributes = Object.fromEntries(
+    Object.entries(values.attributes ?? {})
+      .map(([name, value]) => [name, value.trim()] as const)
+      .filter(([, value]) => value !== '')
+  )
   return {
     offerId,
     quantity: Number(values.quantity),
+    ...(Object.keys(attributes).length > 0 ? { attributes } : {}),
   }
 }
 

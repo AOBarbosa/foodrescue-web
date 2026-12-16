@@ -1,5 +1,6 @@
 import { florescueMeta } from './florescue/meta'
 import { foodrescueMeta } from './foodrescue/meta'
+import { pharmarescueMeta } from './pharmarescue/meta'
 import { INSTANCE_ID, type InstanceId } from './id'
 import type { InstanceMeta } from './types'
 
@@ -7,6 +8,7 @@ import type { InstanceMeta } from './types'
 export const INSTANCES: Record<InstanceId, InstanceMeta> = {
   foodrescue: foodrescueMeta,
   florescue: florescueMeta,
+  pharmarescue: pharmarescueMeta,
 }
 
 /**

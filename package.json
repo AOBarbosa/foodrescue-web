@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "dev:florescue": "NEXT_PUBLIC_INSTANCE=florescue NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8081} next dev -p 3001",
+    "dev:pharmarescue": "NEXT_PUBLIC_INSTANCE=pharmarescue NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8082} next dev -p 3002",
     "build": "next build",
     "build:florescue": "NEXT_PUBLIC_INSTANCE=florescue next build",
+    "build:pharmarescue": "NEXT_PUBLIC_INSTANCE=pharmarescue next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

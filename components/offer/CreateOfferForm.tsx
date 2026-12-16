@@ -173,7 +173,7 @@ export function CreateOfferForm({ product }: { product: ProductDTO }) {
                 fieldState.error?.message ??
                 // The backend falls back to the resource's own deadline
                 // (criticalDeadline): hot spot 1, so it is the instance's.
-                `Em branco: ${instance.horizon.until}`
+                `Em branco: ${instance.resource.deadlineUntil ?? instance.horizon.until}`
               }
               slotProps={{ inputLabel: { shrink: true } }}
             />

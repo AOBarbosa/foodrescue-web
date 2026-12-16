@@ -8,11 +8,12 @@ describe('parseInstanceId', () => {
   it('accepts the known instances', () => {
     expect(parseInstanceId('foodrescue')).toBe('foodrescue')
     expect(parseInstanceId('florescue')).toBe('florescue')
+    expect(parseInstanceId('pharmarescue')).toBe('pharmarescue')
   })
 
   it('falls back to FoodRescue when unset or unknown', () => {
     expect(parseInstanceId(undefined)).toBe(DEFAULT_INSTANCE_ID)
-    expect(parseInstanceId('pharmarescue')).toBe(DEFAULT_INSTANCE_ID)
+    expect(parseInstanceId('unknown')).toBe(DEFAULT_INSTANCE_ID)
   })
 })
 

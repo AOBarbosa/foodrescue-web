@@ -19,6 +19,8 @@ import {
 import { Controller, useForm, useWatch } from 'react-hook-form'
 
 import { useReserveOffer } from '@/hooks/useReservations'
+import { instance } from '@/instances'
+import type { ReservationAttributeField } from '@/instances/types'
 import { formatCurrency, formatDateTime, formatPercent } from '@/lib/format'
 import { applyServerErrors } from '@/lib/forms/applyServerErrors'
 import {
@@ -37,9 +39,18 @@ import type { ReservationDTO } from '@/types/reservation'
 type AvailableOfferCardProps = {
   offer: OfferDTO
   onReserved?: (order: ReservationDTO) => void
+  /** Extra fields of the instance's rescue rules; the instance's by default. */
+  attributeFields?: ReservationAttributeField[]
 }
 
-const DEFAULT_VALUES: ReserveOfferFormValues = { quantity: '1' }
+function defaultValues(
+  fields: ReservationAttributeField[]
+): ReserveOfferFormValues {
+  return {
+    quantity: '1',
+    attributes: Object.fromEntries(fields.map((f) => [f.name, ''])),
+  }
+}
 
 function parsePositiveInt(raw: string): number | null {
   const trimmed = raw.trim()
@@ -51,11 +62,24 @@ function parsePositiveInt(raw: string): number | null {
 export function AvailableOfferCard({
   offer,
   onReserved,
+  attributeFields = instance.reservation?.attributes ?? [],
 }: AvailableOfferCardProps) {
   const reserveOffer = useReserveOffer()
   const [formError, setFormError] = useState<string | null>(null)
   const [reservedOrder, setReservedOrder] = useState<ReservationDTO | null>(
     null
+  )
+
+  const defaults = useMemo(
+    () => defaultValues(attributeFields),
+    [attributeFields]
+  )
+  const formFields = useMemo(
+    () => [
+      ...RESERVE_OFFER_FORM_FIELDS,
+      ...attributeFields.map((f) => `attributes.${f.name}` as const),
+    ],
+    [attributeFields]
   )
 
   const resolver = useMemo(
@@ -66,7 +90,7 @@ export function AvailableOfferCard({
   const { control, handleSubmit, setError, reset } =
     useForm<ReserveOfferFormValues>({
       resolver,
-      defaultValues: DEFAULT_VALUES,
+      defaultValues: defaults,
     })
 
   const quantityRaw = useWatch({ control, name: 'quantity' })
@@ -83,7 +107,7 @@ export function AvailableOfferCard({
       const order = await reserveOffer.mutateAsync(
         toReserveOfferRequest(offer.id, values)
       )
-      reset(DEFAULT_VALUES)
+      reset(defaults)
       setReservedOrder(order)
       onReserved?.(order)
     } catch (error) {
@@ -99,9 +123,7 @@ export function AvailableOfferCard({
         setFormError(domainError.formError)
         return
       }
-      setFormError(
-        applyServerErrors(error, setError, RESERVE_OFFER_FORM_FIELDS)
-      )
+      setFormError(applyServerErrors(error, setError, formFields))
     }
   })
 
@@ -245,6 +267,25 @@ export function AvailableOfferCard({
                 Reservar
               </Button>
             </Stack>
+
+            {attributeFields.map((attribute) => (
+              <Controller
+                key={attribute.name}
+                name={`attributes.${attribute.name}`}
+                control={control}
+                render={({ field, fieldState }) => (
+                  <TextField
+                    {...field}
+                    size="small"
+                    label={attribute.label}
+                    error={!!fieldState.error}
+                    helperText={
+                      fieldState.error?.message ?? attribute.helperText
+                    }
+                  />
+                )}
+              />
+            ))}
 
             {formError && <Alert severity="error">{formError}</Alert>}
             {reservedOrder && (
