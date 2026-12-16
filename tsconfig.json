@@ -30,7 +30,9 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-florescue/types/**/*.ts",
-    ".next-florescue/dev/types/**/*.ts"
+    ".next-florescue/dev/types/**/*.ts",
+    ".next-pharmarescue/types/**/*.ts",
+    ".next-pharmarescue/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

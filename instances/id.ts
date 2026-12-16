@@ -4,7 +4,7 @@
  * the instance configs so `proxy.ts` and the session cookies can read it
  * without pulling in any component.
  */
-export const INSTANCE_IDS = ['foodrescue', 'florescue'] as const
+export const INSTANCE_IDS = ['foodrescue', 'florescue', 'pharmarescue'] as const
 
 export type InstanceId = (typeof INSTANCE_IDS)[number]
 

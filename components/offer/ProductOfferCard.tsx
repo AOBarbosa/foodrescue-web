@@ -138,8 +138,9 @@ export function ProductOfferCard({ product }: { product: ProductDTO }) {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
           Publique o excedente deste produto para os consumidores. Preço,
           quantidade e prazo em branco usam o preço atual, todo o estoque e o
-          prazo do próprio item ({instance.horizon.until}). Aceitar uma
-          recomendação de desconto também publica uma oferta.
+          prazo do próprio item (
+          {instance.resource.deadlineUntil ?? instance.horizon.until}). Aceitar
+          uma recomendação de desconto também publica uma oferta.
         </Typography>
 
         <QueryStateView

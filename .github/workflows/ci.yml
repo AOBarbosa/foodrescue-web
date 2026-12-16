@@ -41,3 +41,6 @@ jobs:
 
       - name: Build (FloRescue)
         run: npm run build:florescue
+
+      - name: Build (PharmaRescue)
+        run: npm run build:pharmarescue

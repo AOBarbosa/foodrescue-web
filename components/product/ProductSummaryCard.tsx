@@ -1,5 +1,6 @@
 import { Box, Card, CardContent, Stack, Typography } from '@mui/material'
 
+import { instance } from '@/instances'
 import { instanceUi } from '@/instances/ui'
 import { formatCurrency, formatDate, formatDateTime } from '@/lib/format'
 import type { ProductDTO } from '@/types/product'
@@ -15,12 +16,16 @@ export function ProductSummaryCard({ product }: { product: ProductDTO }) {
       'Estoque',
       `${product.stockQuantity} ${product.stockQuantity === 1 ? 'unidade' : 'unidades'}`,
     ],
-    [
-      'Validade',
-      product.expirationDate
-        ? formatDate(product.expirationDate)
-        : 'Não informada',
-    ],
+    ...(product.expirationDate || !instance.resource.hideEmptyExpiration
+      ? [
+          [
+            'Validade',
+            product.expirationDate
+              ? formatDate(product.expirationDate)
+              : 'Não informada',
+          ] as [string, string],
+        ]
+      : []),
     // Hot spot 1: what the instance's resource adds (allergens, vase life...).
     ...instanceUi.summaryRows(product),
   ]

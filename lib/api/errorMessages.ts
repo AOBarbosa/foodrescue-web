@@ -40,6 +40,10 @@ const MESSAGES_BY_SUB_ERROR_CODE: Record<string, string> = {
   INVALID_CATEGORY: 'Categoria não aceita.',
   INVALID_BUSINESS_HOURS: 'O fechamento deve ser depois da abertura.',
   RESCUE_QUOTA_EXCEEDED: 'Você atingiu o limite diário de reservas.',
+  PRESCRIPTION_REQUIRED:
+    'Este medicamento é de tarja vermelha: informe o número da receita.',
+  ACTIVE_INGREDIENT_ALREADY_RESERVED:
+    'Você já tem uma reserva aberta com este princípio ativo. Retire-a antes de reservar outra.',
   OUTSIDE_BUSINESS_HOURS:
     'Reservas só podem ser feitas durante o horário de funcionamento.',
   TOO_CLOSE_TO_CLOSING:

@@ -44,6 +44,16 @@ export type InstanceMeta = {
     emptyDescription: string
     /** Suggestions for the free-text category field. */
     suggestedCategories: readonly string[]
+    /**
+     * Where the resource's own deadline falls (the offer's default), when it
+     * is not the end of the forecast window. Defaults to `horizon.until`.
+     */
+    deadlineUntil?: string
+    /**
+     * Hide the generic expiration row while no expiration date was informed,
+     * when the instance's own rows already show the deadline.
+     */
+    hideEmptyExpiration?: boolean
   }
   /** Where the forecast window ends, in the instance's own words (hot spot 4). */
   horizon: {
@@ -57,6 +67,22 @@ export type InstanceMeta = {
     savedUnitsTitle: string
     pageSubtitle: string
   }
+  /**
+   * Extra fields the consumer fills in when reserving, sent in
+   * `ReserveOfferRequest.attributes` for the instance's rescue rules (hot
+   * spot 3). Optional: no extra fields when absent.
+   */
+  reservation?: {
+    attributes: ReservationAttributeField[]
+  }
+}
+
+/** One extra reservation field, e.g. the prescription number. */
+export type ReservationAttributeField = {
+  /** Key in `attributes`; the API reports its errors on `attributes.<name>`. */
+  name: string
+  label: string
+  helperText: string
 }
 
 /** The instance's components: icon and everything that depends on its resource fields. */

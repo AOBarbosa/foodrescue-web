@@ -18,6 +18,8 @@ export type ReservationStatus = (typeof RESERVATION_STATUSES)[number]
 export type ReserveOfferRequest = {
   offerId: number
   quantity: number
+  /** Extra data for the instance's rescue rules, e.g. `prescriptionNumber`. */
+  attributes?: Record<string, string>
 }
 
 export type ConfirmPickupRequest = {
