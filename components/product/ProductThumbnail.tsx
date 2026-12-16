@@ -1,5 +1,6 @@
-import FastfoodOutlinedIcon from '@mui/icons-material/FastfoodOutlined'
 import { Avatar } from '@mui/material'
+
+import { instanceUi } from '@/instances/ui'
 
 type ProductThumbnailProps = {
   name: string
@@ -7,7 +8,10 @@ type ProductThumbnailProps = {
   size?: number
 }
 
-/** Product photo, or a neutral icon when there's none (or it fails to load). */
+/**
+ * Product photo, or the instance's resource icon when there's none (or it
+ * fails to load): food in FoodRescue, a flower in FloRescue.
+ */
 export function ProductThumbnail({
   name,
   photoUrl,
@@ -25,7 +29,7 @@ export function ProductThumbnail({
         color: 'text.secondary',
       }}
     >
-      <FastfoodOutlinedIcon sx={{ fontSize: size * 0.55 }} />
+      <instanceUi.ResourceIcon sx={{ fontSize: size * 0.55 }} />
     </Avatar>
   )
 }

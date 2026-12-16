@@ -3,8 +3,10 @@
 import { ptBR } from '@mui/material/locale'
 import { createTheme } from '@mui/material/styles'
 
+import { instance } from '@/instances'
+
 /**
- * Application theme. Components are styled here (palette, shape, component
+ * Application theme; the palette comes from the instance. Components are styled here (palette, shape, component
  * defaults), never one by one at the call site. `ptBR` translates the texts
  * built into MUI components (e.g. pagination labels).
  */
@@ -12,9 +14,9 @@ export const theme = createTheme(
   {
     cssVariables: true,
     palette: {
-      primary: { main: '#1b7f4c', contrastText: '#ffffff' },
-      secondary: { main: '#e8772e', contrastText: '#ffffff' },
-      background: { default: '#f6f8f5', paper: '#ffffff' },
+      primary: { main: instance.palette.primary, contrastText: '#ffffff' },
+      secondary: { main: instance.palette.secondary, contrastText: '#ffffff' },
+      background: { default: instance.palette.background, paper: '#ffffff' },
     },
     shape: { borderRadius: 10 },
     typography: {

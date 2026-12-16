@@ -48,7 +48,7 @@ describe('ProductOfferCard', () => {
       screen.getByText('Em branco: todo o estoque (12)')
     ).toBeInTheDocument()
     expect(
-      screen.getByText('Em branco: fechamento de hoje (22:00)')
+      screen.getByText('Em branco: até o fechamento de hoje')
     ).toBeInTheDocument()
   })
 

@@ -20,6 +20,7 @@ import {
   useLatestDemandForecast,
   usePredictDemand,
 } from '@/hooks/useDemandForecast'
+import { instance } from '@/instances'
 import { describeError } from '@/lib/api/errorMessages'
 import { AppError } from '@/lib/api/errors'
 import {
@@ -126,8 +127,8 @@ function ForecastDetails({ forecast }: { forecast: DemandForecastDTO }) {
 
       {expired && (
         <Alert severity="info">
-          Esta previsão já passou do horário de fechamento a que se refere.
-          Recalcule para ter a previsão de agora.
+          Esta previsão já passou do prazo a que se refere. Recalcule para ter a
+          previsão de agora.
         </Alert>
       )}
     </Stack>
@@ -153,7 +154,7 @@ export function DemandForecastCard({ resourceId }: { resourceId: number }) {
               Previsão de demanda
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Quantas unidades devem ser vendidas até o fechamento de hoje.
+              Quantas unidades devem ser vendidas {instance.horizon.until}.
             </Typography>
           </Box>
           <Box sx={{ flexShrink: 0 }}>

@@ -7,6 +7,7 @@ import { Grid, Stack } from '@mui/material'
 
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useIndicators } from '@/hooks/useIndicators'
+import { instance } from '@/instances'
 import { formatCurrency } from '@/lib/format'
 import type { GetIndicatorsParams } from '@/types/indicators'
 
@@ -73,7 +74,7 @@ export function IndicatorsDashboard() {
             <Grid container spacing={3}>
               <Grid size={{ xs: 12, md: 6 }}>
                 <IndicatorKpiCard
-                  title="Alimentos Salvos"
+                  title={instance.indicators.savedUnitsTitle}
                   value={unitsText(data.wasteAvoidedUnits)}
                   subtitle="Produtos vendidos com desconto que evitaram descarte e desperdício."
                   icon={<VolunteerActivismOutlinedIcon color="success" />}

@@ -1,18 +1,9 @@
 import { z } from 'zod'
 
-import {
-  ALLERGENS,
-  type CreateProductRequest,
-  STORAGE_TEMPERATURES,
-  type StorageTemperature,
-  type UpdateInventoryRequest,
+import type {
+  CreateProductRequest,
+  UpdateInventoryRequest,
 } from '@/types/product'
-
-/*
- * Client-side mirror of RegisterFoodItemDTO: name and category required
- * (category is free text), originalPrice required and > 0, photoUrl optional,
- * storageTemperature required, allergens and surpriseBag optional.
- */
 
 /** Accepts `9,90`, `9.90`, `1.234,50`; `null` when it isn't a number. */
 export function parsePrice(value: string): number | null {
@@ -24,10 +15,16 @@ export function parsePrice(value: string): number | null {
   return Number(normalized)
 }
 
-const requiredText = (message: string) =>
+export const requiredText = (message: string) =>
   z.string().trim().min(1, { error: message, abort: true })
 
-export const createProductSchema = z.object({
+/*
+ * Client-side mirror of the fields every resource has (the framework's
+ * ResourceDTO): name and category required (category is free text),
+ * originalPrice required and > 0, photoUrl optional. Each instance's schema
+ * spreads these and adds its own fields.
+ */
+export const resourceBaseShape = {
   name: requiredText('Informe o nome do produto.'),
   category: requiredText('Informe a categoria.'),
   originalPrice: requiredText('Informe o preço.').superRefine((value, ctx) => {
@@ -45,39 +42,31 @@ export const createProductSchema = z.object({
     z.literal(''),
     z.url({ error: 'Informe um endereço (URL) válido.' }),
   ]),
-  storageTemperature: z
-    .string()
-    .refine(
-      (value) => (STORAGE_TEMPERATURES as readonly string[]).includes(value),
-      { message: 'Informe como o produto é armazenado.' }
-    ),
-  allergens: z.array(z.enum(ALLERGENS)),
-  surpriseBag: z.boolean(),
-})
+}
 
-export type ProductFormValues = z.infer<typeof createProductSchema>
+export type ResourceBaseFormValues = {
+  name: string
+  category: string
+  originalPrice: string
+  photoUrl: string
+}
 
-export const PRODUCT_FORM_FIELDS = [
+export const RESOURCE_BASE_FORM_FIELDS = [
   'name',
   'category',
   'originalPrice',
   'photoUrl',
-  'storageTemperature',
-  'allergens',
-  'surpriseBag',
-] as const satisfies readonly (keyof ProductFormValues)[]
+] as const
 
-export function toCreateProductRequest(
-  values: ProductFormValues
+/** The shared part of a registration request; the price is converted and an empty photo omitted. */
+export function toResourceBaseRequest(
+  values: ResourceBaseFormValues
 ): CreateProductRequest {
   return {
     name: values.name,
     category: values.category,
     originalPrice: parsePrice(values.originalPrice)!,
     ...(values.photoUrl ? { photoUrl: values.photoUrl } : {}),
-    storageTemperature: values.storageTemperature as StorageTemperature,
-    allergens: values.allergens,
-    surpriseBag: values.surpriseBag,
   }
 }
 

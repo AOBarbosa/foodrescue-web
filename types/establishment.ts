@@ -1,11 +1,13 @@
-export const ESTABLISHMENT_CATEGORIES = [
-  'BAKERY',
-  'RESTAURANT',
-  'MARKET',
-  'SNACK_BAR',
-] as const
+import { instance } from '@/instances'
 
-export type EstablishmentCategory = (typeof ESTABLISHMENT_CATEGORIES)[number]
+/**
+ * The categories the instance's API accepts (`perishrescue.offerer.categories`):
+ * BAKERY, RESTAURANT, ... in FoodRescue; FLOWER_SHOP, ... in FloRescue.
+ */
+export const ESTABLISHMENT_CATEGORIES = instance.offerer.categories
+
+/** One of `ESTABLISHMENT_CATEGORIES`; free text in the API, checked against the list. */
+export type EstablishmentCategory = string
 
 /**
  * Mirrors `OffererDTO`. `password` is always `null` on the way out: the

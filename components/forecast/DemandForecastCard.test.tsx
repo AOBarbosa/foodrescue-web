@@ -80,7 +80,7 @@ describe('DemandForecastCard', () => {
     renderWithProviders(<DemandForecastCard resourceId={10} />)
 
     expect(
-      await screen.findByText(/já passou do horário de fechamento/)
+      await screen.findByText(/já passou do prazo a que se refere/)
     ).toBeInTheDocument()
   })
 

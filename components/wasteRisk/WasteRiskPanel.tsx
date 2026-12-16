@@ -23,6 +23,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { LinkButton } from '@/components/ui/LinkButton'
 import { QueryStateView } from '@/components/ui/QueryStateView'
 import { useWasteRisks } from '@/hooks/useWasteRisk'
+import { instance } from '@/instances'
 import { formatDateTime } from '@/lib/format'
 
 import { WasteRiskBar, WasteRiskChip } from './WasteRiskIndicator'
@@ -58,7 +59,7 @@ export function WasteRiskPanel() {
             <EmptyState
               icon={<TaskAltIcon fontSize="inherit" />}
               title="Nenhum produto em risco de desperdício"
-              description="Pelas previsões mais recentes, o estoque dos seus produtos deve ser vendido até o fechamento."
+              description={`Pelas previsões mais recentes, o estoque dos seus produtos deve ser vendido ${instance.horizon.until}.`}
             />
           ) : (
             <EmptyState

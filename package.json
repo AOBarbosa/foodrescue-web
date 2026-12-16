@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:florescue": "NEXT_PUBLIC_INSTANCE=florescue NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8081} next dev -p 3001",
     "build": "next build",
+    "build:florescue": "NEXT_PUBLIC_INSTANCE=florescue next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

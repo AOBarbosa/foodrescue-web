@@ -7,7 +7,7 @@ import { apiError, product } from '@/test/fixtures'
 import { router } from '@/test/navigation'
 import { renderWithProviders } from '@/test/render'
 
-import { ProductForm } from './ProductForm'
+import { FoodItemForm } from './FoodItemForm'
 
 vi.mock(
   'next/navigation',
@@ -34,11 +34,11 @@ beforeEach(() => {
   vi.mocked(api.listProducts).mockResolvedValue([])
 })
 
-describe('ProductForm', () => {
+describe('FoodItemForm', () => {
   it('creates the product and opens its page', async () => {
     vi.mocked(api.createProduct).mockResolvedValue(product)
     const user = userEvent.setup()
-    renderWithProviders(<ProductForm />)
+    renderWithProviders(<FoodItemForm />)
 
     await fillForm(user, '9,90')
     await user.click(screen.getByRole('button', { name: /cadastrar produto/i }))
@@ -60,7 +60,7 @@ describe('ProductForm', () => {
 
   it('requires the storage temperature', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<ProductForm />)
+    renderWithProviders(<FoodItemForm />)
 
     await user.type(screen.getByLabelText(/nome do produto/i), 'Pão')
     await user.type(
@@ -80,7 +80,7 @@ describe('ProductForm', () => {
     'blocks price %s before calling the API',
     async (price) => {
       const user = userEvent.setup()
-      renderWithProviders(<ProductForm />)
+      renderWithProviders(<FoodItemForm />)
 
       await fillForm(user, price)
       await user.click(
@@ -105,7 +105,7 @@ describe('ProductForm', () => {
       ])
     )
     const user = userEvent.setup()
-    renderWithProviders(<ProductForm />)
+    renderWithProviders(<FoodItemForm />)
 
     await fillForm(user, '0,01')
     await user.click(screen.getByRole('button', { name: /cadastrar produto/i }))
